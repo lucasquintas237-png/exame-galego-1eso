@@ -126,133 +126,132 @@ const cl=(id,o,a)=>({id,o,a});
 
 /* ---------- EXIPTO ---------- */
 q('E','Escolle a resposta correcta.',[
- {t:'mc',id:'e1a',q:'A civilización do antigo Exipto desenvolveuse entre os anos…',o:['3500 e 539 a.C.','3100 e 31 a.C.','2000 e 1450 a.C.','1500 e 1050 a.C.'],a:1},
- {t:'mc',id:'e1b',q:'En que zona se desenvolveu?',o:['Entre os ríos Tigre e Éufrates','Na illa de Creta','No estreito val do río Nilo','Na costa do Líbano'],a:2}
+ {t:'mc',id:'e1a',q:'A civilización do antigo Exipto desenvolveuse entre os anos…',o:['3500 e 539 a.C.','3100 e 31 a.C.','2000 e 1450 a.C.','1050 e 31 a.C.'],a:1},
+ {t:'mc',id:'e1b',q:'Onde se desenvolveu?',o:['Entre os ríos Tigre e Éufrates','Na illa de Creta','Arredor do río Nilo, no nordeste de África','Na costa oriental do Mediterráneo, ao norte de Palestina'],a:2}
 ]);
-q('E','Relaciona cada parte do medio físico exipcio coa súa descrición.',match('e2_',['Terra Vermella','Terra Negra'],[
- ['O deserto, que ocupaba a maior parte do territorio','Terra Vermella'],
- ['O val do Nilo, cuberto de limo fértil','Terra Negra'],
- ['Lugar da vida: campos de cultivo, aldeas, cidades, palacios e templos','Terra Negra'],
- ['Lugar da morte: alí edificaban tumbas, templos funerarios e cemiterios','Terra Vermella']
+q('E','Relaciona cada zona do territorio exipcio coa súa descrición.',match('e2_',['Terra Vermella (o deserto)','Terra Negra (o val do Nilo)'],[
+ ['Ocupaba a maior parte do territorio','Terra Vermella (o deserto)'],
+ ['Zona fértil onde se concentraban os cultivos','Terra Negra (o val do Nilo)'],
+ ['Alí estaban as aldeas, as cidades, os palacios e os templos','Terra Negra (o val do Nilo)'],
+ ['Zona árida onde se construían tumbas, templos funerarios e cemiterios','Terra Vermella (o deserto)']
 ]));
-q('E','Completa o texto sobre a orixe do Exipto histórico.',[{t:'cloze',parts:[
- 'Cara ao ',cl('e3a',['5000 a.C.','3100 a.C.','1500 a.C.'],'5000 a.C.'),', as poboacións neolíticas aprenderon a controlar as enchentes do Nilo. A cooperación nas obras hidráulicas levou á formación de dous reinos: o ',
- cl('e3b',['Baixo Exipto','Alto Exipto'],'Baixo Exipto'),', situado no delta, e o ',cl('e3c',['Baixo Exipto','Alto Exipto'],'Alto Exipto'),', no val do río. A unión dos dous reinos cara ao ',
- cl('e3d',['5000 a.C.','3100 a.C.','31 a.C.'],'3100 a.C.'),' foi realizada polo lendario rei ',cl('e3e',['Ramsés II','Menes','Keops','Akenatón'],'Menes'),'.'
+q('E','Completa o texto sobre o río Nilo e a unificación de Exipto.',[{t:'cloze',parts:[
+ 'Cada ',cl('e3a',['verán','inverno','primavera'],'verán'),' o Nilo desbordábase e inundaba as terras próximas. Ao retirarse as augas, deixaba un ',
+ cl('e3g',['limo','area','sal'],'limo'),' moi fértil. Exipto estaba dividido en dous reinos: o ',
+ cl('e3b',['Baixo Exipto','Alto Exipto'],'Baixo Exipto'),', situado no delta do Nilo, e o ',cl('e3c',['Baixo Exipto','Alto Exipto'],'Alto Exipto'),', situado no val do Nilo. Cara ao ano ',
+ cl('e3d',['3100 a.C.','2181 a.C.','31 a.C.'],'3100 a.C.'),', o rei ',cl('e3e',['Ramsés II','Menes','Keops','Akenatón'],'Menes'),' unificou os dous reinos, dando comezo ao Exipto histórico.'
 ]}]);
 q('E','Relaciona cada etapa da historia de Exipto co feito que lle corresponde.',match('e4_',['Imperio Antigo','Imperio Medio','Imperio Novo','Baixo Imperio'],[
  ['A capital era Menfis e construíronse as grandes pirámides de Keops, Kefrén e Micerinos','Imperio Antigo'],
  ['A capital trasladouse a Tebas e conquistouse Nubia','Imperio Medio'],
- ['Exipto estendeuse por Siria e Palestina; reinaron Akenatón, Tutankamón e Ramsés II','Imperio Novo'],
+ ['Exipto expandiuse por Siria e Palestina; destacaron Akenatón, Tutankamón e Ramsés II','Imperio Novo'],
  ['Exipto foi dominado por asirios, babilonios, persas e gregos','Baixo Imperio'],
- ['Rematou coa invasión dos hicsos','Imperio Medio'],
- ['Os faraóns foron enterrados no Val dos Reis','Imperio Novo']
+ ['Terminou co dominio dos hicsos','Imperio Medio'],
+ ['No ano 31 a.C. foi conquistado polos romanos','Baixo Imperio']
 ]));
 q('E','Ordena cronoloxicamente estes feitos (1 = o máis antigo).',order('e5_',[
- ['Exipto convértese en provincia romana',5],
- ['Unificación do Alto e o Baixo Exipto',1],
- ['Etapa na que Exipto se estende por Siria e Palestina',3],
- ['Etapa na que se conquista Nubia',2],
- ['Invasión de Alexandre Magno',4]
+ ['Exipto é conquistado polos romanos',5],
+ ['O rei Menes unifica o Alto e o Baixo Exipto',1],
+ ['Exipto expándese por Siria e Palestina',4],
+ ['Exipto conquista Nubia',3],
+ ['Constrúense as pirámides de Keops, Kefrén e Micerinos',2]
 ]));
-q('E','Que poderes tiña o faraón? Marca <u>todas</u> as opcións correctas.',[
- {t:'multi',id:'e6',q:'',o:['Facía as leis e xulgaba','Era elixido polos campesiños cada ano','Dirixía o exército','Inspeccionaba as obras hidráulicas','Era considerado a encarnación do deus Horus','Compartía o poder cun senado de nobres','Controlaba a recadación dos impostos e o comercio exterior'],a:[0,2,3,4,6]}
+q('E','Que funcións tiña o faraón? Marca <u>todas</u> as opcións correctas.',[
+ {t:'multi',id:'e6',q:'',o:['Gobernar e facer cumprir as leis','Era elixido polos campesiños cada ano','Dirixir o exército','Organizar as obras hidráulicas','Xulgar e controlar o territorio','Compartía o poder cun senado de nobres','Controlar a economía, as terras e o comercio exterior'],a:[0,2,3,4,6]}
 ]);
-q('E','A sociedade exipcia. Relaciona cada grupo social coa súa función.',match('e7_',['Nobres','Sacerdotes','Escribas','Clases traballadoras','Escravos','Nomarcas'],[
+q('E','A sociedade exipcia. Relaciona cada grupo social coa súa descrición.',match('e7_',['Nobres','Sacerdotes','Escribas','Clases traballadoras','Escravos','Nomarcas'],[
  ['Altos funcionarios e oficiais do exército','Nobres'],
- ['Realizaban o culto e administraban as propiedades dos templos','Sacerdotes'],
- ['Case os únicos que sabían ler e escribir; levaban as contas dos impostos','Escribas'],
- ['Persoas libres: campesiños, artesáns e comerciantes','Clases traballadoras'],
- ['Grupo máis desfavorecido; na maioría estranxeiros','Escravos'],
- ['Gobernadores provinciais','Nomarcas']
+ ['Encargábanse dos cultos relixiosos e administraban os templos','Sacerdotes'],
+ ['Sabían ler e escribir, redactaban documentos e levaban as contas dos impostos','Escribas'],
+ ['Campesiños, artesáns e comerciantes','Clases traballadoras'],
+ ['Grupo máis desfavorecido; traballaban no servizo doméstico, na construción e no exército','Escravos'],
+ ['Gobernadores provinciais que axudaban ao faraón','Nomarcas']
 ]));
-q('E','As actividades económicas. Indica se é verdadeiro ou falso.',[
- {t:'tf',id:'e8a',q:'A agricultura irrigada foi a base da economía exipcia.',a:true},
- {t:'tf',id:'e8b',q:'As terras eran propiedade dos campesiños que as cultivaban.',a:false},
- {t:'tf',id:'e8c',q:'O shaduf era unha ferramenta para recoller auga do Nilo e levala ao campo.',a:true},
- {t:'tf',id:'e8d',q:'O comercio exterior estaba controlado polo faraón.',a:true},
- {t:'tf',id:'e8e',q:'Os intercambios facíanse sempre con moedas de ouro.',a:false},
- {t:'tf',id:'e8f',q:'Cultivaban cereais como trigo e cebada, e tamén liño e algodón para elaborar tecidos.',a:true}
+q('E','A economía exipcia. Indica se é verdadeiro ou falso.',[
+ {t:'tf',id:'e8a',q:'A agricultura era a actividade principal.',a:true},
+ {t:'tf',id:'e8b',q:'Cultivaban trigo, cebada, hortalizas, legumes, froitas, liño e algodón.',a:true},
+ {t:'tf',id:'e8c',q:'Na gandaría criaban porcos, ovellas, aves, bois e asnos.',a:true},
+ {t:'tf',id:'e8d',q:'Exportaban metais, madeira e pedras preciosas.',a:false},
+ {t:'tf',id:'e8e',q:'Os intercambios facíanse con moedas de ouro.',a:false},
+ {t:'tf',id:'e8f',q:'Os artesáns fabricaban cerámica, tecidos, mobles e xoias.',a:true}
 ]);
 q('E','A muller e a familia exipcia. Indica se é verdadeiro ou falso.',[
- {t:'tf',id:'e9a',q:'A poligamia estaba admitida, pero a maioría dos homes tiñan unha soa esposa.',a:true},
- {t:'tf',id:'e9b',q:'Algunhas mulleres de clase alta podían ser sacerdotisas, ter propiedades e herdar.',a:true},
- {t:'tf',id:'e9c',q:'Os fillos dos campesiños e artesáns ían todos á escola.',a:false},
- {t:'tf',id:'e9d',q:'Existía o divorcio, por exemplo por infidelidade ou esterilidade feminina.',a:true}
+ {t:'tf',id:'e9a',q:'Os homes podían ter varias esposas, aínda que a maioría tiña unha soa.',a:true},
+ {t:'tf',id:'e9b',q:'Algunhas mulleres de clase alta podían gobernar, ser sacerdotisas ou ter propiedades.',a:true},
+ {t:'tf',id:'e9c',q:'Os nenos de curta idade permanecían coa nai.',a:true},
+ {t:'tf',id:'e9d',q:'As mulleres das clases traballadoras non podían traballar fóra da casa.',a:false}
 ]);
 q('E','Relaciona cada deus exipcio coa súa descrición.',match('e10_',['Amón-Ra','Anubis','Osiris','Isis','Hathor','Horus'],[
- ['Deus do sol','Amón-Ra'],
- ['O chacal, patrón dos embalsamadores','Anubis'],
+ ['Deus do Sol','Amón-Ra'],
+ ['Protector dos embalsamadores','Anubis'],
  ['Deus dos mortos','Osiris'],
- ['A Lúa, deusa da fertilidade feminina','Isis'],
- ['A vaca, deusa do amor, a alegría e a música','Hathor'],
- ['O falcón, deus do ceo','Horus']
+ ['Deusa da fertilidade e da maternidade','Isis'],
+ ['Deusa do amor, a alegría e a música','Hathor'],
+ ['Deus do ceo','Horus']
 ]));
-q('E','Completa o texto sobre a vida de ultratumba.',[{t:'cloze',parts:[
- 'Os exipcios eran ',cl('e11a',['monoteístas','politeístas'],'politeístas'),' e crían nunha vida despois da morte. Para acceder a ela había que conservar o corpo mediante a ',
- cl('e11b',['momificación','incineración','irrigación'],'momificación'),' e superar o ',cl('e11c',['Xuízo de Osiris','Código de Hammurabi','labirinto de Minos'],'Xuízo de Osiris'),
- '. Nel, o deus ',cl('e11d',['Anubis','Horus','Amón-Ra','Hathor'],'Anubis'),' pesaba o corazón do defunto nunha balanza fronte a unha ',
- cl('e11e',['pluma','pedra','espada'],'pluma'),' da verdade. O ',cl('e11f',['Libro dos Mortos','Libro das Leis','Calendario agrícola'],'Libro dos Mortos'),' proporcionáballe as fórmulas que debía recitar.'
+q('E','Completa o texto sobre a relixión e a vida de ultratumba.',[{t:'cloze',parts:[
+ 'Os exipcios eran ',cl('e11a',['monoteístas','politeístas'],'politeístas'),', é dicir, crían en moitos deuses. Para acceder á vida despois da morte necesitaban conservar o corpo mediante a ',
+ cl('e11b',['momificación','incineración','irrigación'],'momificación'),' e superar o ',cl('e11c',['Xuízo de Osiris','labirinto de Cnosos'],'Xuízo de Osiris'),
+ '. Nel, o deus ',cl('e11d',['Anubis','Horus','Amón-Ra','Hathor'],'Anubis'),' pesaba o corazón do defunto nunha balanza. Se o corazón era ',
+ cl('e11e',['lixeiro','pesado'],'lixeiro'),', a persoa fora xusta. O ',cl('e11f',['Libro dos Mortos','Libro das Leis','calendario'],'Libro dos Mortos'),' contiña as fórmulas que o defunto debía recitar.'
 ]}]);
 q('E','Ordena os pasos da momificación (1 = o primeiro).',order('e12_',[
- ['Cubría o cadáver con cristais salinos e deixábao secar durante 40 días',3],
- ['Retiraba o cerebro do defunto a través das fosas nasais',1],
- ['Envolvíao en liño con herbas aromáticas e colocaba unha máscara funeraria',4],
- ['Facía unha incisión no costado e extraía os órganos (o corazón gardábase en vasos canopes)',2],
- ['Depositaba a momia nun sarcófago',5]
+ ['Cubrir o corpo con cristais de sal durante uns 40 días para secalo',3],
+ ['Extraer o cerebro e os órganos internos',1],
+ ['Envolver o cadáver en longas vendas de liño',4],
+ ['Gardar os órganos en vasos especiais chamados canopes',2],
+ ['Colocar unha máscara funeraria sobre a cabeza',5]
 ]));
 q('E','Completa o texto sobre a cultura exipcia.',[{t:'cloze',parts:[
- 'A escritura exipcia, utilizada desde o ',cl('e13a',['3250 a.C.','1050 a.C.','31 a.C.'],'3250 a.C.'),', era unha escritura ',cl('e13b',['cuneiforme','xeroglífica','alfabética'],'xeroglífica'),
- ' que utilizaba debuxos. Os documentos oficiais redactábanse en ',cl('e13c',['papiro','tablillas de barro','pergamiño'],'papiro'),', obtido dunha planta. A astronomía creou un calendario de ',
- cl('e13d',['360','365','354'],'365'),' días, agrupados en tres períodos de ',cl('e13e',['tres','catro','seis'],'catro'),' meses; o ano iniciábase coa ',cl('e13f',['colleita','inundación','sementeira'],'inundación'),'.'
+ 'Os exipcios utilizaban unha escritura de ',cl('e13b',['cuneiformes','xeroglíficos','letras do alfabeto'],'xeroglíficos'),', debuxos e signos para representar palabras e ideas. Escribían en ',
+ cl('e13c',['papiro','tablillas de barro','pergamiño'],'papiro'),' e nas paredes dos templos e tumbas. Crearon un calendario de ',
+ cl('e13d',['360','365','354'],'365'),' días, dividido en tres períodos de ',cl('e13e',['tres','catro','seis'],'catro'),' meses, grazas á observación das ',cl('e13f',['enchentes do Nilo','estrelas de Creta','fases da Lúa'],'enchentes do Nilo'),'.'
 ]}]);
 q('E','A arte exipcia. Escolle a resposta correcta.',[
- {t:'mc',id:'e14a',q:'As pirámides máis famosas, en Gizeh, foron mandadas construír polos faraóns…',o:['Ramsés II, Tutankamón e Akenatón','Keops, Kefrén e Micerinos','Menes, Sesostris III e Amenofis IV'],a:1},
- {t:'mc',id:'e14b',q:'No Imperio Novo os faraóns enterrábanse en hipoxeos. Que eran?',o:['Templos con columnas e obeliscos','Tumbas escavadas na rocha dun val','Pirámides con chanzos'],a:1},
- {t:'mc',id:'e14c',q:'Por que se substituíron as pirámides polos hipoxeos?',o:['Para evitar os saqueos','Porque non había pedra','Porque o Nilo inundaba as pirámides'],a:0},
- {t:'mc',id:'e14d',q:'Cal destes NON é un templo exipcio?',o:['Karnak','Lúxor','Abú Simbel','Cnosos'],a:3},
- {t:'mc',id:'e14e',q:'Na pintura exipcia, as pernas e a cabeza de perfil e o tronco e o ollo de fronte é…',o:['A lei da frontalidade','A perspectiva','O xuízo de Osiris'],a:0}
+ {t:'mc',id:'e14a',q:'Que eran as pirámides?',o:['Templos, casa dos deuses','Tumbas dos faraóns','Palacios dos nobres'],a:1},
+ {t:'mc',id:'e14b',q:'Que eran os hipoxeos?',o:['Templos con columnas','Tumbas escavadas na rocha','Pirámides pequenas'],a:1},
+ {t:'mc',id:'e14c',q:'En que período se utilizaron especialmente os hipoxeos?',o:['Imperio Antigo','Imperio Medio','Imperio Novo'],a:2},
+ {t:'mc',id:'e14d',q:'Cal destes NON é un templo exipcio?',o:['Karnak','Luxor','Abu Simbel','Cnosos'],a:3},
+ {t:'mc',id:'e14e',q:'Na pintura, as pernas e a cabeza de perfil e o tronco e o ollo de fronte coñécese como…',o:['Lei da frontalidade','Perspectiva','Xuízo de Osiris'],a:0}
 ]);
 q('E','Pregunta de desenvolvemento.',[
- {t:'open',id:'e15',q:'Explica por que era necesaria a momificación dos cadáveres e en que consistía.',model:'Os exipcios crían que a alma necesitaba o corpo despois da morte para acceder á vida de ultratumba; por iso o conservaban. O embalsamador retiraba o cerebro polas fosas nasais, facía unha incisión no costado e extraía os órganos (o corazón gardábase en vasos canopes), cubría o corpo con cristais salinos 40 días, envolvíao en liño con herbas aromáticas, poñíalle unha máscara funeraria e depositábao nun sarcófago.'}
+ {t:'open',id:'e15',q:'Explica que era a momificación, para que servía e en que consistía o proceso.',model:'Era un tratamento para impedir a descomposición do corpo, necesario para acceder á vida despois da morte. Extraíase o cerebro e os órganos internos, que se gardaban en vasos canopes; cubríase o corpo con cristais de sal uns 40 días para secalo; envolvíase en longas vendas de liño e colocábase unha máscara funeraria sobre a cabeza.'}
 ]);
 
 /* ---------- MEDITERRÁNEO ORIENTAL ---------- */
 q('C','Completa o texto sobre a civilización cretense.',[{t:'cloze',parts:[
- 'A civilización cretense xurdiu cara ao ano ',cl('c16a',['2000 a.C.','3100 a.C.','1050 a.C.'],'2000 a.C.'),' na illa de Creta. A súa economía baseábase no ',
- cl('c16b',['comercio marítimo','pastoreo nómade','agricultura irrigada'],'comercio marítimo'),'. A súa relixión centrábase no culto á ',cl('c16c',['Deusa Nai','Baal','Iahvé'],'Deusa Nai'),
- ', en cuxa honra se celebraban loitas contra ',cl('c16d',['touros','leóns','crocodilos'],'touros'),'. Destaca o palacio de ',cl('c16e',['Cnosos','Tebas','Biblos'],'Cnosos'),
- ', mandado edificar polo rei ',cl('c16f',['Minos','Menes','Salomón'],'Minos'),'. Esta civilización desapareceu cara ao ',cl('c16g',['1450 a.C.','539 a.C.','31 a.C.'],'1450 a.C.'),
- ' pola erupción dun volcán na illa de Tera; despois a illa foi invadida polos ',cl('c16h',['aqueos','persas','romanos'],'aqueos'),'.'
+ 'A civilización cretense xurdiu arredor do ano ',cl('c16a',['2000 a.C.','3100 a.C.','1050 a.C.'],'2000 a.C.'),' na illa de Creta. Estaba dirixida por ',
+ cl('c16i',['príncipes ou reis','faraóns','patriarcas'],'príncipes ou reis'),' que gobernaban desde grandes palacios. A súa relixión destacaba polo culto á fertilidade feminina, representada pola ',
+ cl('c16c',['deusa Nai','Astarté','Isis'],'deusa Nai'),', e celebraban rituais que incluían loitas contra ',cl('c16d',['touros','leóns','crocodilos'],'touros'),'. Destaca o palacio de ',
+ cl('c16e',['Cnosos','Tebas','Biblos'],'Cnosos'),'. Desapareceu arredor do ',cl('c16g',['1450 a.C.','1050 a.C.','31 a.C.'],'1450 a.C.'),', posiblemente pola erupción dun volcán e a invasión dos ',
+ cl('c16h',['aqueos','persas','romanos'],'aqueos'),'.'
 ]}]);
-q('C','A lenda do minotauro. Escolle a resposta correcta.',[
- {t:'mc',id:'c17a',q:'Que era o minotauro?',o:['Un rei de Atenas','Un ser con cabeza de touro e corpo humano','Un deus fenicio da tormenta'],a:1},
- {t:'mc',id:'c17b',q:'Que tributo impuxo Minos a Atenas?',o:['Ouro e prata cada ano','Sete mozos e sete mozas cada nove anos','Madeira de cedro e púrpura'],a:1},
- {t:'mc',id:'c17c',q:'Quen axudou a Teseo a saír do labirinto?',o:['Ariadna, filla de Minos','Astarté','Isis'],a:0},
- {t:'mc',id:'c17d',q:'Que lle deu para superar a proba?',o:['Unha coroa e un cetro','Un nobelo e unha espada máxica','Un barco e un mapa'],a:1}
+q('C','Os cretenses. Escolle a resposta correcta.',[
+ {t:'mc',id:'c17a',q:'En que se baseaba a economía cretense?',o:['Na agricultura irrigada do Nilo','No comercio marítimo','No pastoreo nómade'],a:1},
+ {t:'mc',id:'c17b',q:'Que importaban e que exportaban?',o:['Importaban metais e exportaban produtos agrícolas, tecidos e ourivaría','Importaban cedro e exportaban púrpura','Importaban escravos e exportaban papiro'],a:0},
+ {t:'mc',id:'c17c',q:'Como eran os seus palacios?',o:['Pirámides de pedra','Tiñan estrutura labiríntica e pinturas murais','Tumbas escavadas na rocha'],a:1},
+ {t:'mc',id:'c17d',q:'Que mito aparece na cultura cretense?',o:['O mito do Minotauro','O Xuízo de Osiris','O pobo elixido'],a:0}
 ]);
-q('F','Os fenicios. Relaciona cada concepto co seu exemplo.',match('f18_',['Sidón, Tiro e Biblos','Gadir e Cartago','Baal e Astarté','O alfabeto fonético','Madeira de cedro, perfumes, vidro e teas de púrpura','Unha estreita franxa entre o Mediterráneo e as montañas do Líbano'],[
- ['Situación de Fenicia','Unha estreita franxa entre o Mediterráneo e as montañas do Líbano'],
- ['Cidades-estado independentes gobernadas por reis','Sidón, Tiro e Biblos'],
- ['Colonias fundadas no sur do Mediterráneo','Gadir e Cartago'],
+q('F','Os fenicios. Relaciona cada concepto co seu exemplo.',match('f18_',['Sidón, Tiro e Biblos','Gadir (Cádiz) e Cartago','Baal e Astarté','O alfabeto fonético','Madeira de cedro, perfumes, vidro e tecidos de púrpura','Unha franxa de terra na costa oriental do Mediterráneo, ao norte de Palestina'],[
+ ['Situación de Fenicia','Unha franxa de terra na costa oriental do Mediterráneo, ao norte de Palestina'],
+ ['Cidades-estado independentes, cada unha gobernada por un rei','Sidón, Tiro e Biblos'],
+ ['Colonias fundadas polos fenicios','Gadir (Cádiz) e Cartago'],
  ['Divindades','Baal e Astarté'],
- ['Produtos que vendían a cambio de metais e escravos','Madeira de cedro, perfumes, vidro e teas de púrpura'],
+ ['Produtos que daban a cambio de metais e escravos','Madeira de cedro, perfumes, vidro e tecidos de púrpura'],
  ['A súa principal achega cultural','O alfabeto fonético']
 ]));
 q('H','Os hebreos. Ordena cronoloxicamente (1 = o máis antigo).',order('h19_',[
- ['Dirixidos por Moisés, saen de Exipto e regresan a Canaán (c. 1200 a.C.)',2],
- ['Abraham establécese na rexión palestina de Canaán (c. 1500 a.C.)',1],
- ['O reino divídese en Israel (norte) e Xudá (sur)',5],
- ['As tribos únense nun reino para facer fronte aos filisteos (c. 1050 a.C.)',3],
- ['David conquista Xerusalén e Salomón constrúe nela un grandioso templo',4],
- ['Incorpóranse ao Imperio romano',6]
+ ['Uníronse nun reino para facer fronte aos filisteos (c. 1050 a.C.)',2],
+ ['Vivían nas estepas de Mesopotamia, en tribos dirixidas por patriarcas, dedicados ao pastoreo nómade',1],
+ ['Dividíronse en dous reinos: Israel e Xudá',4],
+ ['Reinaron David e Salomón, que construíu un gran templo en Xerusalén',3]
 ]));
 q('M','Comparación. Indica a que pobo corresponde cada afirmación.',match('m20_',['Exipcios','Cretenses','Fenicios','Hebreos'],[
- ['Crían nun só deus, Iahvé, e considerábanse o pobo elixido','Hebreos'],
+ ['Eran monoteístas: crían nun só deus, Iavé, e considerábanse o pobo elixido','Hebreos'],
  ['Inventaron o alfabeto fonético','Fenicios'],
- ['O seu palacio tiña unha estrutura labiríntica','Cretenses'],
- ['O seu rei-deus era a encarnación de Horus','Exipcios'],
- ['Habitaban inicialmente nas estepas de Mesopotamia, organizados en tribos de pastores nómades','Hebreos'],
+ ['Os seus palacios tiñan unha estrutura labiríntica','Cretenses'],
+ ['O seu gobernante era o faraón, un rei-deus','Exipcios'],
+ ['Pasaron do pastoreo nómade a ser sedentarios e cultivar a terra','Hebreos'],
  ['Fundaron colonias como Gadir (Cádiz)','Fenicios']
 ]));
 
