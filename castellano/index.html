@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario · Lengua Castellana y Literatura 1.º ESO</title>
+<style>
+:root{--primary:#0f6cbf;--primary-d:#0c589c;--text:#1d2125;--muted:#6a737b;--border:#dee2e6;--light:#f8f9fa;--formul:#e7f3f5;--formul-t:#001a1e;--ok:#357a32;--bad:#ca3120;--warn:#f0ad4e;--outcome:#fcefdc;--outcome-t:#7d5a29}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.9375rem;line-height:1.5;color:var(--text);background:#fff}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}
+.navbar{position:sticky;top:0;z-index:20;height:60px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 1rem;gap:1.25rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.1rem}
+.brand .logo{width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#f98012,#e0670a);display:grid;place-items:center;color:#fff}
+.navlinks{display:flex;gap:1rem;font-size:.9rem}.navlinks span{padding:18px 0;border-bottom:3px solid transparent}.navlinks span.act{border-bottom-color:var(--primary)}
+.sp{flex:1}.user{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e9ecef;display:grid;place-items:center;font-weight:600;color:#495057}
+.drawer-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:.4rem;padding:.3rem .6rem;cursor:pointer}
+.page{display:flex;max-width:1400px;margin:0 auto}
+main{flex:1;min-width:0;padding:1.5rem 2rem 4rem}
+aside{width:285px;flex-shrink:0;border-left:1px solid var(--border);background:var(--light);padding:1.25rem;position:sticky;top:60px;align-self:flex-start;height:calc(100vh - 60px);overflow:auto}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+h1.ph{font-size:1.65rem;font-weight:700;margin:.25rem 0 1.25rem;display:flex;align-items:center;gap:.6rem}
+.ph .ic{width:36px;height:36px;border-radius:6px;background:#eb66a2;display:grid;place-items:center;color:#fff;font-size:1.1rem;flex-shrink:0}
+.secnav{display:flex;gap:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;font-size:.9rem;overflow-x:auto}
+.secnav span{padding:.5rem 0;border-bottom:3px solid transparent;white-space:nowrap}.secnav span.act{border-bottom-color:var(--primary);font-weight:600}
+.btn{display:inline-block;border:1px solid transparent;border-radius:.5rem;padding:.375rem .85rem;cursor:pointer;line-height:1.5}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-d)}
+.btn-secondary{background:#ced4da;color:#1d2125}.btn-secondary:hover{background:#b8c1ca}
+.btn-link{background:none;color:var(--primary);padding:.375rem .25rem}
+.box{border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.25rem;margin-bottom:1rem}
+.center{text-align:center}
+.form-row{display:flex;align-items:center;gap:1rem;margin:.6rem 0;flex-wrap:wrap}.form-row label{width:150px;font-weight:600}
+.form-control{border:1px solid #8f959e;border-radius:.4rem;padding:.3rem .55rem;font:inherit;color:var(--text);background:#fff;min-width:0}
+.form-control:focus{outline:0;border-color:#5fa0dc;box-shadow:0 0 0 .2rem rgba(15,108,191,.25)}
+textarea.form-control{width:100%;resize:vertical}
+.table{border-collapse:collapse;width:100%;margin:.5rem 0}.table th,.table td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left}
+.table thead th{background:#f1f3f5}.table.striped tbody tr:nth-child(odd){background:rgba(0,0,0,.03)}
+.que{display:flex;gap:1rem;margin-bottom:1.75rem}
+.que .info{width:9.5rem;flex-shrink:0;background:var(--light);border:1px solid #cad0d7;border-radius:.4rem;padding:.6rem;font-size:.8rem;align-self:flex-start}
+.que .info .no{font-size:.95rem;margin:0 0 .4rem}.que .info .no b{font-size:1.4rem}.que .info div{margin-bottom:.35rem}
+.flagbtn{background:none;border:0;color:var(--primary);cursor:pointer;padding:0;font-size:.8rem}
+.que .content{flex:1;min-width:0}
+.formulation{background:var(--formul);color:var(--formul-t);border-radius:.4rem;padding:1rem 1.25rem}
+.formulation .part{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#2c5e66;font-weight:700;margin-bottom:.4rem}
+.qtext{margin-bottom:.9rem;font-weight:600}
+.ablock{background:rgba(255,255,255,.55);border-radius:.35rem;padding:.75rem .9rem}
+.sub{margin-bottom:.9rem}.sub:last-child{margin-bottom:0}.sub .lbl{font-weight:500;margin-bottom:.3rem}
+.opt{display:flex;align-items:flex-start;gap:.5rem;padding:.25rem .4rem;border-radius:.3rem;cursor:pointer}
+.opt input{margin-top:.3rem}.opt .l{color:#4c5c5f;min-width:1.2rem}
+.opt.is-ok{background:#e2f0e1}.opt.is-bad{background:#f8dcd8}
+.mrow{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.35rem 0;border-bottom:1px dashed #c5d3d6}.mrow:last-child{border-bottom:0}
+.mrow .lbl{flex:1;min-width:200px;font-weight:500}
+.mrow select{max-width:100%;min-width:180px}
+.cloze{line-height:2.6}.cloze select{margin:0 .15rem;max-width:100%}
+.passage{background:#fff;border-left:4px solid #8cc5cf;padding:.7rem 1rem;margin:.2rem 0 1rem;border-radius:0 .35rem .35rem 0;line-height:1.7;font-style:italic}
+.qnav-bottom{display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.is-ok{border-color:var(--ok)!important;background-color:#f1f8f0!important}
+.is-bad{border-color:var(--bad)!important;background-color:#fcf0ee!important}
+.is-man{border-color:var(--warn)!important;background-color:#fff8ec!important}
+.mk{font-weight:700;margin-left:.25rem}.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.corr{font-size:.82rem;color:#5a4a1f;background:var(--outcome);border-radius:.25rem;padding:.05rem .4rem;display:inline-block;margin-top:.15rem}
+.outcome{background:var(--outcome);color:var(--outcome-t);border-radius:.4rem;padding:.9rem 1.25rem;margin-top:.6rem}
+.state-ok{color:var(--ok);font-weight:600}.state-bad{color:var(--bad);font-weight:600}.state-part{color:#b36b00;font-weight:600}.state-man{color:#8a6d3b;font-weight:600}
+.block h5{margin:0 0 .75rem;font-size:1rem}
+.qn-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.qnbtn{position:relative;width:2.1rem;height:2.6rem;border:1px solid #8f959e;border-radius:.25rem;background:#fff;cursor:pointer;padding:0;display:flex;flex-direction:column;overflow:hidden;font-size:.85rem}
+.qnbtn .n{flex:1;display:flex;align-items:center;justify-content:center;font-weight:600}
+.qnbtn .st{height:.75rem;border-top:1px solid #dee2e6}
+.qnbtn.answered .st{background:#8f959e}.qnbtn.partial .st{background:repeating-linear-gradient(45deg,#8f959e 0 3px,#fff 3px 6px)}
+.qnbtn.cur{outline:2px solid var(--text);outline-offset:1px}
+.qnbtn.flag::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent var(--bad) transparent transparent}
+.qnbtn.r-ok .st{background:var(--ok)}.qnbtn.r-bad .st{background:var(--bad)}.qnbtn.r-part .st{background:var(--warn)}.qnbtn.r-man .st{background:repeating-linear-gradient(45deg,#c9a24a 0 3px,#fff 3px 6px)}
+.timer{border:1px solid var(--border);background:#fff;border-radius:.35rem;padding:.4rem .6rem;font-size:.85rem;margin-bottom:1rem}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:.5rem;max-width:520px;width:100%}
+.modal header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-weight:700;font-size:1.1rem}
+.modal .mb{padding:1rem 1.25rem}.modal footer{padding:.8rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem}
+.alert{border-radius:.4rem;padding:.75rem 1rem;margin:.75rem 0;font-size:.9rem}
+.alert-info{background:#e5f0f9;color:#083a66;border:1px solid #b7d3ec}.alert-warn{background:#fcefdc;color:#7d5a29;border:1px solid #f6d9ae}
+footer.pf{border-top:1px solid var(--border);background:var(--light);padding:1rem 2rem;font-size:.8rem;color:var(--muted)}
+@media (max-width:980px){
+ aside{position:fixed;right:0;top:60px;bottom:0;height:auto;transform:translateX(100%);transition:transform .2s;z-index:30;box-shadow:-4px 0 12px rgba(0,0,0,.1)}
+ aside.open{transform:none}.drawer-toggle{display:inline-block}main{padding:1rem}.navlinks{display:none}
+ .que{flex-direction:column}.que .info{width:100%;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}.que .info div{margin:0}
+ .mrow select{min-width:0;width:100%}
+}
+@media print{.navbar,aside,.qnav-bottom,.noprint{display:none!important}main{padding:0}.que{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+ <div class="brand"><div class="logo">✎</div>Aula Virtual</div>
+ <div class="navlinks"><span>Inicio</span><span>Panel</span><span class="act">Mis cursos</span></div>
+ <div class="sp"></div>
+ <button class="drawer-toggle" id="drawerToggle">☰ Navegación</button>
+ <div class="user"><span id="userName">Invitado/a</span><div class="avatar" id="avatar">?</div></div>
+</nav>
+<div class="page"><main id="main"></main><aside id="aside"></aside></div>
+<footer class="pf">Lengua Castellana y Literatura 1.º ESO · Repaso</footer>
+<div class="modal-bg" id="modal"><div class="modal"><header id="mTitle"></header><div class="mb" id="mBody"></div><footer id="mFoot"></footer></div></div>
+
+<script>
+const KEY='exame-castellano-1eso';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{stage:'intro',name:'',curso:'',ans:{},flags:{},page:0,start:null,end:null};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toFixed(2).replace('.',',');
+const A=k=>S.ans[k]??'';
+
+/* ===== Tipos de elemento =====
+ mc:    {t:'mc',id,q,o:[...],a:índice}
+ multi: {t:'multi',id,q,o:[...],a:[índices]}
+ tf:    {t:'tf',id,q,a:true|false}
+ match: {t:'match',id,q,o:[...opcións],a:'texto'}   (unha fila dun emparellamento)
+ order: {t:'order',id,q,n,a:posición}                (posición 1..n)
+ cloze: {t:'cloze',parts:['texto',{id,o:[...],a:'..'},'texto']}
+ open:  {t:'open',id,q,model}                         (corrección manual)
+*/
+const PARTS={N:'Literatura · La narración',C:'Comunicación · Los medios y el texto',S:'Las lenguas de España',L:'Reflexión sobre la lengua'};
+const Q=[];
+const q=(part,text,items,extra={})=>Q.push({part,text,items,max:10/21,...extra});
+const match=(prefix,opts,rows)=>rows.map(([l,a],i)=>({t:'match',id:prefix+i,q:l,o:opts,a}));
+const order=(prefix,rows)=>rows.map((r,i)=>({t:'order',id:prefix+i,q:r[0],n:rows.length,a:r[1]}));
+const cl=(id,o,a)=>({id,o,a});
+
+/* ---------- LITERATURA: TÉCNICAS NARRATIVAS ---------- */
+q('N','El narrador. Relaciona cada tipo de narrador con su definición.',match('n1_',['Externo','Interno','Omnisciente','No omnisciente','Múltiple'],[
+ ['No forma parte de la historia y narra siempre en tercera persona','Externo'],
+ ['Es un personaje de la trama y narra en primera o en tercera persona','Interno'],
+ ['Narrador externo que sabe todo cuanto hacen, dicen o piensan los personajes','Omnisciente'],
+ ['Observador que solo sabe lo que ve o le cuentan','No omnisciente'],
+ ['En el relato hay más de un narrador','Múltiple']
+]));
+q('N','Indica el tipo de narrador de cada fragmento.',[
+ {t:'mc',id:'n2a',q:'«Acababa de amanecer cuando me desperté. Intenté levantarme, pero no pude moverme porque mis brazos, piernas, cabello y todo mi cuerpo estaban fuertemente sujetos al suelo.» (J. Swift, Los viajes de Gulliver)',o:['Externo y omnisciente, en tercera persona','Interno, en primera persona','Múltiple'],a:1},
+ {t:'mc',id:'n2b',q:'«El funcionario jubilado Dionisio Leganés, ávido lector de novelas policíacas, vivía justo enfrente. Muchas noches, desde su ventana, había pensado que aquel edificio solitario parecía el decorado de un relato de misterio.» (J. M. Gisbert)',o:['Externo y omnisciente: sabe lo que piensa el personaje','Interno, en primera persona','Externo no omnisciente: solo cuenta lo que se ve'],a:0},
+ {t:'mc',id:'n2c',q:'«Papá y Gretchen llegaron a la caja con dos carros de compra hasta los topes. Papá pagó con tarjeta, ya que no llevaba encima tanto dinero.» (C. Nöstlinger)',o:['Interno, en primera persona','Externo, en tercera persona, como un observador','Múltiple'],a:1}
+]);
+q('N','La historia y la trama. Relaciona cada parte con su descripción.',match('n3_',['Planteamiento','Nudo','Conflicto','Reacciones','Desenlace cerrado','Desenlace abierto','In medias res'],[
+ ['Presenta a los personajes, el lugar y el tiempo','Planteamiento'],
+ ['Parte central donde se desarrolla el problema','Nudo'],
+ ['Hecho o problema que rompe la situación inicial','Conflicto'],
+ ['Lo que hacen los personajes ante el problema','Reacciones'],
+ ['El final resuelve la historia por completo','Desenlace cerrado'],
+ ['El final deja la historia sin resolver del todo y el lector imagina qué pasa','Desenlace abierto'],
+ ['El relato no tiene planteamiento y empieza en mitad de la acción','In medias res']
+]));
+q('N','Los personajes. Escoge la respuesta correcta.',[
+ {t:'mc',id:'n4a',q:'Según su complejidad, los personajes pueden ser…',o:['Principales y secundarios','Redondos y planos','Externos e internos'],a:1},
+ {t:'mc',id:'n4b',q:'Según su importancia, los personajes pueden ser…',o:['Principales y secundarios','Redondos y planos','Lineales y circulares'],a:0},
+ {t:'mc',id:'n4c',q:'Un personaje que evoluciona y tiene una personalidad compleja es…',o:['Plano','Redondo','Secundario'],a:1},
+ {t:'mc',id:'n4d',q:'El lugar y el momento en que se desarrolla la historia forman el…',o:['Marco narrativo','Desenlace','Narrador múltiple'],a:0}
+]);
+q('N','El tiempo en la narración. Relaciona cada técnica con su definición.',match('n5_',['Orden lineal','Analepsis','Prolepsis','Elipsis','Ritmo rápido','Ritmo lento'],[
+ ['Los hechos se cuentan en el mismo orden en que ocurren','Orden lineal'],
+ ['Salto hacia el pasado (vuelta atrás)','Analepsis'],
+ ['Salto hacia el futuro (adelanto)','Prolepsis'],
+ ['Se omite una parte de la historia que el lector deduce','Elipsis'],
+ ['Se cuentan muchos hechos en pocas líneas','Ritmo rápido'],
+ ['Se detiene en descripciones y detalles','Ritmo lento']
+]));
+q('N','La narración: rasgos lingüísticos. Indica si es verdadero o falso.',[
+ {t:'tf',id:'n6a',q:'En el planteamiento aparecen expresiones de lugar y de tiempo para situar la historia.',a:true},
+ {t:'tf',id:'n6b',q:'En los cuentos tradicionales encontramos fórmulas como «Había una vez» o «Érase una vez».',a:true},
+ {t:'tf',id:'n6c',q:'En el planteamiento los verbos suelen estar en futuro.',a:false},
+ {t:'tf',id:'n6d',q:'El pretérito imperfecto se usa para describir y presentar una situación habitual.',a:true},
+ {t:'tf',id:'n6e',q:'Un relato solo se puede contar en tercera persona.',a:false}
+]);
+q('N','Subgéneros narrativos. Relaciona cada subgénero con su definición y ejemplos.',match('n7_',['Mito','Epopeya','Leyenda'],[
+ ['Narraciones muy antiguas que explicaban la realidad; protagonizadas por dioses y héroes','Mito'],
+ ['Narraciones extensas en verso que cantan las hazañas de un héroe de la Antigüedad','Epopeya'],
+ ['Hecho relacionado con un lugar concreto, con elementos fantásticos, transmitido de generación en generación','Leyenda'],
+ ['Apolo y Dafne, Perseo y Medusa, los doce trabajos de Hércules','Mito'],
+ ['La Ilíada, la Odisea, el Ramayana','Epopeya'],
+ ['El lagarto de Jaén, San Jorge y el dragón, El monte de las ánimas','Leyenda']
+]));
+q('N','Subgéneros narrativos. Escoge la respuesta correcta.',[
+ {t:'mc',id:'n8a',q:'¿Quién escribió la Ilíada y la Odisea?',o:['Gustavo Adolfo Bécquer','Homero','Oscar Wilde'],a:1},
+ {t:'mc',id:'n8b',q:'¿Qué narra la Odisea?',o:['La guerra de Troya','Las aventuras de Ulises en su regreso a Ítaca','Los trabajos de Hércules'],a:1},
+ {t:'mc',id:'n8c',q:'¿Quién relató «El monte de las ánimas»?',o:['Gustavo Adolfo Bécquer','Homero','Jonathan Swift'],a:0},
+ {t:'mc',id:'n8d',q:'En la epopeya, además de los héroes, intervienen…',o:['Solo personajes reales','Dioses y personajes sobrenaturales o fantásticos','Periodistas'],a:1}
+]);
+
+/* ---------- COMUNICACIÓN ---------- */
+q('C','Los medios de comunicación. Escoge la respuesta correcta.',[
+ {t:'mc',id:'c9a',q:'¿Qué medio transmite solo sonido?',o:['La televisión','La radio','La prensa digital'],a:1},
+ {t:'mc',id:'c9b',q:'La televisión es un medio…',o:['Audiovisual','Escrito','Solo sonoro'],a:0},
+ ...match('c9f_',['Informar','Ayudar a formar una opinión','Formar','Entretener'],[
+  ['Programas informativos, noticias, reportajes','Informar'],
+  ['Debates, artículos de opinión','Ayudar a formar una opinión'],
+  ['Documentales, programas divulgativos','Formar'],
+  ['Series, concursos, retransmisión de eventos','Entretener']
+ ])
+]);
+q('C','Los géneros periodísticos y la noticia.',[
+ ...match('c10_',['Informativo','De opinión'],[['La noticia','Informativo'],['El editorial','De opinión'],['El reportaje','Informativo'],['La columna','De opinión'],['La entrevista','Informativo'],['El artículo de opinión','De opinión']]),
+ ...match('c10p_',['Titular','Entradilla','Cuerpo'],[['Presenta los datos esenciales de la noticia','Entradilla'],['Amplía la información','Cuerpo'],['Encabeza la noticia y resume el hecho en pocas palabras','Titular']]),
+ {t:'mc',id:'c10x',q:'¿Qué finalidad tienen los géneros informativos?',o:['Transmitir información veraz y objetiva sobre hechos actuales','Dar el punto de vista del periodista','Entretener con historias inventadas'],a:0}
+]);
+q('C','La coherencia y el resumen. Indica si es verdadero o falso.',[
+ {t:'tf',id:'c11a',q:'La coherencia es la propiedad que hace que el texto tenga sentido.',a:true},
+ {t:'tf',id:'c11b',q:'Un texto es coherente si podemos reconocer el tema y hacer un resumen.',a:true},
+ {t:'tf',id:'c11c',q:'En un resumen debemos incluir nuestra opinión y valoraciones.',a:false},
+ {t:'tf',id:'c11d',q:'Un resumen puede tener una extensión del 25 % del texto original.',a:true},
+ {t:'tf',id:'c11e',q:'En el resumen hay que copiar frases literales del texto.',a:false},
+ {t:'tf',id:'c11f',q:'El resumen se escribe en tercera persona y, salvo en textos narrativos, en presente.',a:true}
+]);
+
+/* ---------- LAS LENGUAS DE ESPAÑA ---------- */
+q('S','Las lenguas de España. Completa el texto.',[{t:'cloze',parts:[
+ 'La lengua oficial de España es el ',cl('s12a',['castellano','catalán','gallego'],'castellano'),'. En algunas comunidades hay lenguas ',cl('s12b',['cooficiales','extranjeras','muertas'],'cooficiales'),
+ ': el gallego en ',cl('s12c',['Galicia','Navarra','Cataluña'],'Galicia'),'; el euskera en el País Vasco y en ',cl('s12d',['Navarra','Aragón','Asturias'],'Navarra'),'; y el catalán en Cataluña, Islas Baleares y Comunidad Valenciana, donde recibe el nombre de ',
+ cl('s12e',['valenciano','balear','aranés'],'valenciano'),'. El castellano, el gallego y el catalán proceden del ',cl('s12f',['latín','griego','árabe'],'latín'),', por eso son lenguas ',
+ cl('s12g',['romances','germánicas','eslavas'],'romances'),'. El euskera tiene un origen ',cl('s12h',['latino','desconocido','árabe'],'desconocido'),'.'
+]}]);
+q('S','Lenguas y dialectos. Escoge la respuesta correcta.',[
+ {t:'mc',id:'s13a',q:'¿Qué es un dialecto?',o:['Una lengua extranjera','El modo particular de usar una lengua en una zona determinada','Una lengua que ya no se habla'],a:1},
+ {t:'mc',id:'s13b',q:'¿Cuál es un ejemplo de dialecto?',o:['El español de Andalucía','El euskera','El inglés'],a:0},
+ {t:'mc',id:'s13c',q:'¿Cuál de estas es una variedad lingüística reconocida en algunos territorios?',o:['El asturleonés, el aragonés o el aranés','El francés','El portugués de Brasil'],a:0},
+ {t:'mc',id:'s13d',q:'Según la Constitución, la diversidad lingüística es…',o:['Un problema','Un patrimonio que hay que preservar','Algo que solo existe en Galicia'],a:1}
+]);
+
+/* ---------- REFLEXIÓN SOBRE LA LENGUA ---------- */
+q('L','El punto. Escoge la respuesta correcta.',[
+ ...match('l14_',['Punto y seguido','Punto y aparte','Punto final'],[['Separa las oraciones dentro de un párrafo','Punto y seguido'],['Marca el final de un párrafo','Punto y aparte'],['Señala el final de un texto','Punto final']]),
+ {t:'mc',id:'l14a',q:'¿Cuál está bien escrito?',o:['E.S.O.','ESO','E.S.O'],a:1},
+ {t:'mc',id:'l14b',q:'¿Cuál está bien escrito?',o:['En el año 2.022','En el año 2022.','En el año 2022'],a:2},
+ {t:'mc',id:'l14c',q:'¿Cuál está bien escrito?',o:['Mide 5 cm de largo.','Mide 5 cm. de largo.','Mide 5 c.m. de largo.'],a:0},
+ {t:'mc',id:'l14d',q:'¿Cuál está bien escrito?',o:['¿Llegas a tiempo?. Te espero.','¿Llegas a tiempo? Te espero.','¿Llegas a tiempo. Te espero?'],a:1}
+]);
+q('L','La coma. Relaciona cada ejemplo con su uso.',match('l15_',['Enumeración','Vocativo','Inciso','Verbo suprimido','Conector textual','Antes de pero, aunque, así que…','Lugar y fecha'],[
+ ['Fuimos con Alonso, Raúl, Teo y Ana.','Enumeración'],
+ ['Inés, siéntate aquí.','Vocativo'],
+ ['Rodrigo López, el alcalde de Soria, ha dimitido.','Inciso'],
+ ['Mi madre es policía y mi padre, fontanero.','Verbo suprimido'],
+ ['Mi nombre es Roberto. Sin embargo, nadie me llama así.','Conector textual'],
+ ['Le aconsejé que se esforzara, pero no me hizo caso.','Antes de pero, aunque, así que…'],
+ ['Alicante, 22 de febrero de 2022','Lugar y fecha']
+]));
+q('L','La coma y los dos puntos.',[
+ {t:'mc',id:'l16a',q:'El rey Carlos I cambió «Perdón imposible, que cumpla su condena» por «Perdón, imposible que cumpla su condena». ¿Qué cambió?',o:['Nada, significan lo mismo','Pasó de negar el perdón (que cumpla la condena) a conceder el perdón (que no la cumpla)','Pasó de conceder el perdón a negarlo'],a:1},
+ ...match('l16_',['Antes de una enumeración anunciada','Para citar palabras de otra persona','Antes de una conclusión o explicación','Tras el saludo de una carta'],[
+  ['Este verano he visitado tres países: Francia, Italia y Suiza.','Antes de una enumeración anunciada'],
+  ['Mi padre respondió a su jefe: «Acepto el cambio de departamento».','Para citar palabras de otra persona'],
+  ['Hemos de dejar de perder el tiempo: tenemos muchísimo trabajo.','Antes de una conclusión o explicación'],
+  ['Estimado señor López:','Tras el saludo de una carta']
+ ]),
+ {t:'mc',id:'l16b',q:'¿Cuál está bien escrita?',o:['Este verano he visitado: Francia, Italia y Suiza.','Este verano he visitado Francia, Italia y Suiza.'],a:1}
+]);
+q('L','La estructura de la palabra. Indica qué es la parte marcada en mayúsculas.',match('l17_',['Raíz','Morfema flexivo de género','Morfema flexivo de número','Desinencia verbal','Prefijo','Sufijo'],[
+ ['NOCH-e','Raíz'],['niñ-A','Morfema flexivo de género'],['camion-ES','Morfema flexivo de número'],['cant-ÁBAMOS','Desinencia verbal'],['IM-posible','Prefijo'],['person-AL','Sufijo']
+]));
+q('L','Morfemas flexivos y derivativos.',[
+ {t:'mc',id:'l18a',q:'¿Qué morfemas crean palabras nuevas?',o:['Los flexivos','Los derivativos (prefijos y sufijos)','Ninguno'],a:1},
+ {t:'mc',id:'l18b',q:'«Coches» y «coche»…',o:['Son palabras distintas','Son la misma palabra; solo cambia el número','Una es derivada de la otra'],a:1},
+ {t:'cloze',parts:['Femenino de director: ',cl('l18c',['director-a','directora-s','directr-iz'],'director-a'),' · de alcalde: ',cl('l18d',['alcald-a','alcalde-sa','alcald-isa'],'alcalde-sa'),' · de héroe: ',cl('l18e',['heroí-na','héro-a','héroe-sa'],'heroí-na')]},
+ {t:'cloze',parts:['Plural de lápiz: ',cl('l18f',['lápiz-s','lápic-es','lápiz-es'],'lápic-es'),' · de ley: ',cl('l18g',['ley-s','ley-es','lei-s'],'ley-es'),' · de goma: ',cl('l18h',['goma-s','goma-es','gom-es'],'goma-s')]}
+]);
+q('L','Las clases de palabras según su formación. Clasifica cada palabra.',match('l19_',['Simple','Derivada','Compuesta'],[
+ ['pan','Simple'],['mesa','Simple'],['profesorado','Derivada'],['ilegal','Derivada'],['exjefa','Derivada'],['lavavajillas','Compuesta'],['rojiblanco','Compuesta'],['malvivir','Compuesta']
+]));
+q('L','Forma palabras compuestas. Escoge la segunda parte de cada palabra.',match('l20_',['fiestas','dura','espaldas','abierto','virus','venida','rayos','día'],[
+ ['agua…','fiestas'],['cara…','dura'],['guarda…','espaldas'],['boqui… (boca)','abierto'],['corona…','virus'],['bien…','venida'],['para… (parar)','rayos'],['medio…','día']
+]));
+q('N','Pregunta de desarrollo.',[
+ {t:'open',id:'n21',q:'Reescribe el texto 3 («Papá y Gretchen llegaron a la caja con dos carros de compra hasta los topes. Papá pagó con tarjeta…») cambiando la persona y el tipo de narrador: cuéntalo como si fueras Gretchen (narrador interno, en primera persona).',model:'Papá y yo llegamos a la caja con dos carros de compra hasta los topes. Papá pagó con tarjeta, ya que no llevaba encima tanto dinero. La cuenta que me entregó la cajera era de dos metros de largo. Papá y yo empujamos los dos carros hasta el Mini y apilamos en el coche todo lo que habíamos comprado.'}
+]);
+
+/* ===== avaliación ===== */
+const W=it=>it.t==='cloze'?it.parts.filter(p=>typeof p==='object').length:it.t==='multi'?2:1;
+function itemIds(it){return it.t==='cloze'?it.parts.filter(p=>typeof p==='object').map(p=>p.id):[it.id];}
+function ids(q){return q.items.flatMap(itemIds);}
+function gradeItem(it){ // devolve {pts (0..W), man, marks}
+ const m={};
+ if(it.t==='cloze'){let p=0;it.parts.forEach(x=>{if(typeof x==='object'){const ok=A(x.id)===x.a;m[x.id]=ok;if(ok)p++;}});return {pts:p,marks:m};}
+ if(it.t==='mc'){const ok=A(it.id)!==''&&+A(it.id)===it.a;m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='tf'){const v=A(it.id);const ok=v!==''&&(v==='true')===it.a;m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='match'||it.t==='order'){const ok=String(A(it.id))===String(it.a);m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='multi'){const sel=(A(it.id)||[]);const k=it.a.length,w=it.o.length-k;let s=0;
+  sel.forEach(i=>{s+=it.a.includes(i)?1/k:-1/Math.max(w,1);});s=Math.max(0,Math.min(1,s));m[it.id]=s===1;return {pts:s*2,marks:m,frac:s};}
+ if(it.t==='open'){return {pts:0,man:String(A(it.id)).trim()!=='',marks:{[it.id]:null}};}
+}
+function grade(q){let tot=0,got=0,man=false,marks={};q.items.forEach(it=>{const r=gradeItem(it);tot+=W(it);got+=r.pts;if(r.man)man=true;Object.assign(marks,r.marks);});
+ const score=Q.length&&q.items.every(i=>i.t==='open')?0:Math.round(q.max*got/tot*1000)/1000;return {score,man,marks};}
+function isAnswered(id){const v=S.ans[id];return Array.isArray(v)?v.length>0:v!==undefined&&String(v).trim()!=='';}
+function qState(q){const a=ids(q),n=a.filter(isAnswered).length;return n===0?'none':n===a.length?'done':'partial';}
+function totals(){let s=0,man=false;Q.forEach(q=>{const r=grade(q);s+=r.score;if(r.man)man=true;});return {s,man,max:Q.reduce((a,q)=>a+q.max,0)};}
+
+/* ===== render ===== */
+let REV=null;
+const dis=()=>REV?'disabled':'';
+const cls=id=>{if(!REV||!(id in REV))return'';const m=REV[id];return m===null?' is-man':m?' is-ok':' is-bad';};
+const mk=id=>{if(!REV||!(id in REV)||REV[id]===null)return'';return REV[id]?'<span class="mk ok">✓</span>':'<span class="mk bad">✗</span>';};
+const corr=t=>`<span class="corr">Respuesta correcta: ${t}</span>`;
+function sel(id,opts,cur){return `<select class="form-control${cls(id)}" data-k="${id}" ${dis()}><option value="">Elegir…</option>${opts.map(o=>`<option value="${esc(o)}" ${String(cur)===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;}
+const L='abcdefghij';
+function renderItem(it){
+ let h='<div class="sub">';
+ if(it.t==='mc'){
+  h+=`<div class="lbl">${it.q}</div>`;
+  it.o.forEach((o,i)=>{const ch=A(it.id)!==''&&+A(it.id)===i;let c='opt';if(REV){if(i===it.a)c+=' is-ok';else if(ch)c+=' is-bad';}
+   h+=`<label class="${c}"><input type="radio" name="${it.id}" data-k="${it.id}" value="${i}" ${ch?'checked':''} ${dis()}><span class="l">${L[i]}.</span><span>${esc(o)}</span></label>`;});
+  if(REV&&!REV[it.id])h+=corr(esc(it.o[it.a]));
+ } else if(it.t==='multi'){
+  if(it.q)h+=`<div class="lbl">${it.q}</div>`;const cur=A(it.id)||[];
+  it.o.forEach((o,i)=>{const ch=cur.includes(i);let c='opt';if(REV){if(it.a.includes(i)&&ch)c+=' is-ok';else if(ch||it.a.includes(i))c+=' is-bad';}
+   h+=`<label class="${c}"><input type="checkbox" data-multi="${it.id}" value="${i}" ${ch?'checked':''} ${dis()}><span class="l">${L[i]}.</span><span>${esc(o)}</span>${REV&&it.a.includes(i)?' <b style="color:var(--ok)">✓</b>':''}</label>`;});
+ } else if(it.t==='tf'){
+  h+=`<div class="mrow"><span class="lbl">${esc(it.q)}</span>`;
+  ['true','false'].forEach(v=>{h+=`<label class="opt" style="display:inline-flex"><input type="radio" name="${it.id}" data-k="${it.id}" value="${v}" ${A(it.id)===v?'checked':''} ${dis()}>${v==='true'?'Verdadero':'Falso'}</label>`;});
+  h+=mk(it.id)+(REV&&!REV[it.id]?' '+corr(it.a?'Verdadero':'Falso'):'')+'</div>';
+ } else if(it.t==='match'||it.t==='order'){
+  const opts=it.t==='order'?Array.from({length:it.n},(_,i)=>String(i+1)):it.o;
+  h+=`<div class="mrow"><span class="lbl">${esc(it.q)}</span>${sel(it.id,opts,A(it.id))}${mk(it.id)}${REV&&!REV[it.id]?' '+corr(esc(it.a)):''}</div>`;
+ } else if(it.t==='cloze'){
+  h+='<div class="cloze">'+it.parts.map(p=>typeof p==='string'?esc(p):sel(p.id,p.o,A(p.id))+mk(p.id)+(REV&&!REV[p.id]?` <span class="corr">${esc(p.a)}</span>`:'')).join('')+'</div>';
+ } else if(it.t==='open'){
+  h+=`<div class="lbl">${esc(it.q)}</div><textarea class="form-control${cls(it.id)}" rows="6" data-k="${it.id}" ${dis()}>${esc(A(it.id))}</textarea>`;
+  if(REV)h+=`<div style="margin-top:.4rem"><span class="corr">Pendiente de revisión por el profesorado. Respuesta modelo: ${esc(it.model)}</span></div>`;
+ }
+ return h+'</div>';
+}
+function renderQuestion(q,i){
+ const st=qState(q);let stTxt=st==='none'?'Sin responder aún':st==='done'?'Respuesta guardada':'Respuesta incompleta';let sc=`Puntúa como: ${fmt(q.max)}`;let r;
+ if(REV){r=grade(q);const full=Math.abs(r.score-q.max)<.001;stTxt=r.man?'<span class="state-man">Requiere calificación</span>':full?'<span class="state-ok">Correcta</span>':r.score>0?'<span class="state-part">Parcialmente correcta</span>':'<span class="state-bad">Incorrecta</span>';sc=`Puntúa ${fmt(r.score)} sobre ${fmt(q.max)}`;}
+ return `<div class="que" id="q${i}"><div class="info"><h3 class="no">Pregunta <b>${i+1}</b></h3><div>${stTxt}</div><div>${sc}</div>
+ ${REV?'':`<button class="flagbtn" data-flag="${i}">${S.flags[i]?'⚑ Quitar marca':'⚐ Marcar pregunta'}</button>`}</div>
+ <div class="content"><div class="formulation"><div class="part">${PARTS[q.part]}</div><div class="qtext">${q.text}</div><div class="ablock">${q.items.map(renderItem).join('')}</div></div>
+ ${REV&&r.man?'<div class="outcome">Esta pregunta es de respuesta abierta y debe revisarla el profesorado. La puntuación mostrada es provisional.</div>':''}</div></div>`;
+}
+const main=document.getElementById('main'),aside=document.getElementById('aside');
+const header=sub=>`<div class="crumbs"><a href="#" onclick="return false">Mis cursos</a> / Lengua Castellana y Literatura 1.º ESO / Repaso / ${sub}</div>
+<h1 class="ph"><span class="ic">✔</span>Cuestionario de repaso: Lengua Castellana y Literatura</h1>
+<div class="secnav"><span class="act">Cuestionario</span><span>Configuración</span><span>Resultados</span><span>Banco de preguntas</span></div>`;
+function updUser(){document.getElementById('userName').textContent=S.name||'Invitado/a';document.getElementById('avatar').textContent=(S.name||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'?';}
+function dur(ms){const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+' h ':'')+m+' min '+(s%60)+' s';}
+
+function renderIntro(){REV=null;
+ main.innerHTML=header('Cuestionario')+`<div class="box"><p><b>Lengua Castellana y Literatura · 1.º ESO · Repaso</b></p>
+ <p>Este cuestionario repasa <b>las técnicas narrativas</b> (narrador, historia, personajes, espacio y tiempo), <b>los subgéneros narrativos</b> (mito, epopeya y leyenda), <b>los medios de comunicación y la noticia</b>, <b>la coherencia y el resumen</b>, <b>las lenguas de España</b>, <b>los signos de puntuación</b> (punto, coma y dos puntos) y <b>la estructura y formación de las palabras</b>.</p>
+ <p>Consta de ${Q.length} preguntas (total 10 puntos). La última pregunta es de desarrollo y la corrige el profesorado.</p></div>
+ <div class="center" style="margin:1.25rem 0"><p>Intentos permitidos: 1</p><p>Método de calificación: Calificación más alta</p></div>
+ <div class="box" style="max-width:620px;margin:0 auto">
+  <div class="form-row"><label for="fname">Nombre y apellidos</label><input id="fname" class="form-control" style="flex:1" value="${esc(S.name)}"></div>
+  <div class="form-row"><label for="fcurso">Curso</label><input id="fcurso" class="form-control" style="width:110px" value="${esc(S.curso)}" placeholder="1.º A"></div>
+  <div class="center" style="margin-top:1rem"><button class="btn btn-primary" id="startBtn">${S.start?'Continuar el último intento':'Comenzar el intento'}</button></div></div>`;
+ aside.innerHTML='<div class="block"><h5>Información</h5><div style="font-size:.85rem;color:var(--muted)">Comienza el intento para ver la navegación del cuestionario.</div></div>';
+ document.getElementById('startBtn').onclick=()=>{const n=document.getElementById('fname').value.trim();if(!n){modal('Falta el nombre','Escribe tu nombre y apellidos antes de comenzar.',[['Aceptar','btn-primary',closeModal]]);return;}
+  S.name=n;S.curso=document.getElementById('fcurso').value.trim();if(!S.start)S.start=Date.now();S.stage='attempt';save();updUser();renderAttempt();};
+}
+function renderNav(mode){
+ let h='<div class="block"><h5>Navegación por el cuestionario</h5>';if(mode==='attempt')h+='<div class="timer">⏱ Tiempo transcurrido: <b id="tmr">--</b></div>';
+ h+='<div class="qn-grid">'+Q.map((q,i)=>{let c='qnbtn';if(mode==='review'){const r=grade(q);c+=r.man?' r-man':Math.abs(r.score-q.max)<.001?' r-ok':r.score>0?' r-part':' r-bad';}
+  else{const st=qState(q);if(st==='done')c+=' answered';if(st==='partial')c+=' partial';if(S.flags[i])c+=' flag';if(mode==='attempt'&&i===S.page)c+=' cur';}
+  return `<button class="${c}" data-go="${i}"><span class="n">${i+1}</span><span class="st"></span></button>`;}).join('')+'</div>';
+ if(mode==='attempt')h+='<button class="btn btn-link" id="finishLink">Terminar intento…</button>';
+ if(mode==='review')h+='<button class="btn btn-link" id="newAttempt">Borrar y empezar de nuevo</button>';
+ aside.innerHTML=h+'</div>';
+ aside.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;aside.classList.remove('open');if(mode==='review')document.getElementById('q'+i)?.scrollIntoView({behavior:'smooth'});else{S.page=i;S.stage='attempt';save();renderAttempt();}});
+ const fl=document.getElementById('finishLink');if(fl)fl.onclick=()=>{aside.classList.remove('open');S.stage='summary';save();renderSummary();};
+ const na=document.getElementById('newAttempt');if(na)na.onclick=()=>modal('Empezar de nuevo','Se borrarán todas las respuestas de este intento en este dispositivo. ¿Quieres continuar?',[['Cancelar','btn-secondary',closeModal],['Borrar','btn-primary',()=>{localStorage.removeItem(KEY);location.reload();}]]);
+}
+function renderAttempt(){REV=null;const i=S.page;
+ main.innerHTML=header('Intento')+renderQuestion(Q[i],i)+`<div class="qnav-bottom">${i>0?'<button class="btn btn-secondary" id="prev">Página anterior</button>':'<span></span>'}<button class="btn btn-primary" id="next">${i<Q.length-1?'Página siguiente':'Terminar intento…'}</button></div>`;
+ renderNav('attempt');tick();
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{S.page--;save();renderAttempt();scrollTo(0,0);};
+ document.getElementById('next').onclick=()=>{if(i<Q.length-1){S.page++;save();renderAttempt();scrollTo(0,0);}else{S.stage='summary';save();renderSummary();}};
+}
+function renderSummary(){REV=null;
+ main.innerHTML=header('Resumen del intento')+`<h2 style="font-size:1.4rem">Resumen del intento</h2><table class="table striped"><thead><tr><th>Pregunta</th><th>Estado</th><th>Marca</th></tr></thead><tbody>
+ ${Q.map((q,i)=>{const st=qState(q);return `<tr><td><a href="#" data-go2="${i}">${i+1}</a> <span style="color:var(--muted)">(${PARTS[q.part]})</span></td><td>${st==='none'?'Sin responder aún':st==='done'?'Respuesta guardada':'Respuesta incompleta'}</td><td>${S.flags[i]?'⚑':''}</td></tr>`}).join('')}</tbody></table>
+ <div class="center"><button class="btn btn-secondary" id="back">Volver al intento</button></div>
+ <div class="center" style="margin-top:1.5rem"><p>Una vez enviado, no podrás cambiar tus respuestas.</p><button class="btn btn-primary" id="submit">Enviar todo y terminar</button></div>`;
+ renderNav('summary');
+ main.querySelectorAll('[data-go2]').forEach(a=>a.onclick=e=>{e.preventDefault();S.page=+a.dataset.go2;S.stage='attempt';save();renderAttempt();});
+ document.getElementById('back').onclick=()=>{S.stage='attempt';save();renderAttempt();};
+ document.getElementById('submit').onclick=()=>{const pend=Q.filter(q=>qState(q)!=='done').length;
+  modal('Enviar todo y terminar',`Una vez enviado, ya no podrás cambiar las respuestas.${pend?`<div class="alert alert-warn">Hay ${pend} pregunta(s) sin responder o incompletas.</div>`:''}`,
+  [['Cancelar','btn-secondary',closeModal],['Enviar todo y terminar','btn-primary',()=>{closeModal();S.end=Date.now();S.stage='review';save();renderReview();scrollTo(0,0);}]]);};
+}
+function renderReview(){REV=null;const t=totals();const marks={};Q.forEach(q=>Object.assign(marks,grade(q).marks));
+ let h=header('Revisión')+`<table class="table" style="max-width:820px"><tbody>
+ <tr><th style="width:200px">Alumno/a</th><td>${esc(S.name)}${S.curso?' · '+esc(S.curso):''}</td></tr>
+ <tr><th>Comenzado</th><td>${new Date(S.start||Date.now()).toLocaleString('es-ES')}</td></tr><tr><th>Estado</th><td>Finalizado</td></tr>
+ <tr><th>Completado</th><td>${new Date(S.end||Date.now()).toLocaleString('es-ES')}</td></tr>
+ <tr><th>Tiempo empleado</th><td>${dur((S.end||Date.now())-(S.start||Date.now()))}</td></tr>
+ <tr><th>Calificación</th><td style="font-size:1.05rem"><b>${fmt(t.s)}</b> sobre ${fmt(t.max)} (<b>${Math.round(t.s/t.max*100)}</b>%)${t.man?' <span class="state-man">· provisional</span>':''}</td></tr></tbody></table>
+ ${t.man?'<div class="alert alert-info" style="max-width:820px">La pregunta de desarrollo está pendiente de revisión por el profesorado; la nota final puede subir hasta 0,48 puntos.</div>':''}
+ <div class="noprint" style="margin:0 0 1.5rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-secondary" onclick="print()">Imprimir / guardar en PDF</button><button class="btn btn-secondary" id="dl">Descargar respuestas (.json)</button></div>`;
+ REV=marks;h+=Q.map(renderQuestion).join('');REV=null;
+ main.innerHTML=h+'<div class="center noprint"><button class="btn btn-primary" onclick="scrollTo({top:0,behavior:\'smooth\'})">Finalizar revisión</button></div>';
+ renderNav('review');
+ document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify({alumno:S.name,curso:S.curso,nota:t.s,provisional:t.man,respostas:S.ans},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`castellano-${(S.name||'alumno').replace(/\s+/g,'_')}.json`;a.click();};
+}
+function refreshState(){if(S.stage!=='attempt')return;save();renderNav('attempt');tick();const st=qState(Q[S.page]);const el=document.querySelector('.que .info div');if(el)el.textContent=st==='none'?'Sin responder aún':st==='done'?'Respuesta guardada':'Respuesta incompleta';}
+main.addEventListener('change',e=>{if(S.stage!=='attempt')return;const t=e.target;
+ if(t.dataset.multi){const id=t.dataset.multi;S.ans[id]=[...main.querySelectorAll(`[data-multi="${id}"]:checked`)].map(x=>+x.value);refreshState();return;}
+ if(t.dataset.k&&t.tagName!=='TEXTAREA'){S.ans[t.dataset.k]=t.value;refreshState();}});
+main.addEventListener('input',e=>{if(S.stage==='attempt'&&e.target.tagName==='TEXTAREA'){S.ans[e.target.dataset.k]=e.target.value;refreshState();}});
+main.addEventListener('click',e=>{const f=e.target.closest('[data-flag]');if(!f)return;const i=+f.dataset.flag;S.flags[i]=!S.flags[i];save();f.textContent=S.flags[i]?'⚑ Quitar marca':'⚐ Marcar pregunta';renderNav('attempt');tick();});
+function tick(){const el=document.getElementById('tmr');if(el&&S.start)el.textContent=dur(Date.now()-S.start);}setInterval(tick,1000);
+function modal(t,b,btns){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=b;const f=document.getElementById('mFoot');f.innerHTML='';btns.forEach(([l,c,fn])=>{const x=document.createElement('button');x.className='btn '+c;x.textContent=l;x.onclick=fn;f.appendChild(x);});document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('drawerToggle').onclick=()=>aside.classList.toggle('open');
+updUser();({intro:renderIntro,attempt:renderAttempt,summary:renderSummary,review:renderReview})[S.stage]();
+</script>
+</body>
+</html>
