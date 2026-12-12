@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario · Xeografía 1.º ESO · Mapas de Europa</title>
+<style>
+:root{--primary:#0f6cbf;--primary-d:#0c589c;--text:#1d2125;--muted:#6a737b;--border:#dee2e6;--light:#f8f9fa;--formul:#e7f3f5;--formul-t:#001a1e;--ok:#357a32;--bad:#ca3120;--warn:#f0ad4e;--outcome:#fcefdc;--outcome-t:#7d5a29}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.9375rem;line-height:1.5;color:var(--text);background:#fff}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}
+.navbar{position:sticky;top:0;z-index:20;height:60px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 1rem;gap:1.25rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.1rem}
+.brand .logo{width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#f98012,#e0670a);display:grid;place-items:center;color:#fff}
+.navlinks{display:flex;gap:1rem;font-size:.9rem}.navlinks span{padding:18px 0;border-bottom:3px solid transparent}.navlinks span.act{border-bottom-color:var(--primary)}
+.sp{flex:1}.user{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e9ecef;display:grid;place-items:center;font-weight:600;color:#495057}
+.drawer-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:.4rem;padding:.3rem .6rem;cursor:pointer}
+.page{display:flex;max-width:1400px;margin:0 auto}
+main{flex:1;min-width:0;padding:1.5rem 2rem 4rem}
+aside{width:285px;flex-shrink:0;border-left:1px solid var(--border);background:var(--light);padding:1.25rem;position:sticky;top:60px;align-self:flex-start;height:calc(100vh - 60px);overflow:auto}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+h1.ph{font-size:1.65rem;font-weight:700;margin:.25rem 0 1.25rem;display:flex;align-items:center;gap:.6rem}
+.ph .ic{width:36px;height:36px;border-radius:6px;background:#eb66a2;display:grid;place-items:center;color:#fff;font-size:1.1rem;flex-shrink:0}
+.secnav{display:flex;gap:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;font-size:.9rem;overflow-x:auto}
+.secnav span{padding:.5rem 0;border-bottom:3px solid transparent;white-space:nowrap}.secnav span.act{border-bottom-color:var(--primary);font-weight:600}
+.btn{display:inline-block;border:1px solid transparent;border-radius:.5rem;padding:.375rem .85rem;cursor:pointer;line-height:1.5}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-d)}
+.btn-secondary{background:#ced4da;color:#1d2125}.btn-secondary:hover{background:#b8c1ca}
+.btn-link{background:none;color:var(--primary);padding:.375rem .25rem}
+.box{border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.25rem;margin-bottom:1rem}
+.center{text-align:center}
+.form-row{display:flex;align-items:center;gap:1rem;margin:.6rem 0;flex-wrap:wrap}.form-row label{width:150px;font-weight:600}
+.form-control{border:1px solid #8f959e;border-radius:.4rem;padding:.3rem .55rem;font:inherit;color:var(--text);background:#fff;min-width:0}
+.form-control:focus{outline:0;border-color:#5fa0dc;box-shadow:0 0 0 .2rem rgba(15,108,191,.25)}
+textarea.form-control{width:100%;resize:vertical}
+.table{border-collapse:collapse;width:100%;margin:.5rem 0}.table th,.table td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left}
+.table thead th{background:#f1f3f5}.table.striped tbody tr:nth-child(odd){background:rgba(0,0,0,.03)}
+.que{display:flex;gap:1rem;margin-bottom:1.75rem}
+.que .info{width:9.5rem;flex-shrink:0;background:var(--light);border:1px solid #cad0d7;border-radius:.4rem;padding:.6rem;font-size:.8rem;align-self:flex-start}
+.que .info .no{font-size:.95rem;margin:0 0 .4rem}.que .info .no b{font-size:1.4rem}.que .info div{margin-bottom:.35rem}
+.flagbtn{background:none;border:0;color:var(--primary);cursor:pointer;padding:0;font-size:.8rem}
+.que .content{flex:1;min-width:0}
+.formulation{background:var(--formul);color:var(--formul-t);border-radius:.4rem;padding:1rem 1.25rem}
+.formulation .part{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#2c5e66;font-weight:700;margin-bottom:.4rem}
+.qtext{margin-bottom:.9rem;font-weight:600}
+.ablock{background:rgba(255,255,255,.55);border-radius:.35rem;padding:.75rem .9rem}
+.sub{margin-bottom:.9rem}.sub:last-child{margin-bottom:0}.sub .lbl{font-weight:500;margin-bottom:.3rem}
+.opt{display:flex;align-items:flex-start;gap:.5rem;padding:.25rem .4rem;border-radius:.3rem;cursor:pointer}
+.opt input{margin-top:.3rem}.opt .l{color:#4c5c5f;min-width:1.2rem}
+.opt.is-ok{background:#e2f0e1}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem;background:#fff;border:1px solid #c5d3d6;border-radius:.4rem;margin:.3rem 0 .4rem;min-height:2.6rem;position:sticky;top:64px;z-index:15;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.chip{display:inline-block;padding:.35rem .7rem;border-radius:1rem;background:#0f6cbf;color:#fff;font-size:.88rem;cursor:grab;user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.chip.sel{background:#f0ad4e;color:#1d2125;outline:2px solid #1d2125}
+.chip.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%) rotate(-2deg);z-index:100;opacity:.92;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hint{font-size:.8rem;color:#4c5c5f;margin-bottom:.5rem}
+.drow{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px dashed #c5d3d6}.drow:last-child{border-bottom:0}
+.drow>.lbl{flex:1;min-width:160px;font-weight:600}
+.dright{display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:170px;min-height:2.1rem;padding:.25rem .6rem;border:2px dashed #8f959e;border-radius:.4rem;background:#fff;color:#8f959e;font-size:.85rem;cursor:pointer}
+.slot.full{border-style:solid;border-color:#0f6cbf;color:#0c3f6e;background:#e5f0f9;font-weight:600}
+.slot.over{background:#fff3cd!important;border-color:#f0ad4e!important}
+.mapscroll{overflow-x:auto;border-radius:.4rem;box-shadow:0 1px 4px rgba(0,0,0,.25);-webkit-overflow-scrolling:touch}
+.mapbox{position:relative;width:100%;min-width:760px}
+.mapbox img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mlines line{stroke:#1d2125;stroke-width:.18;vector-effect:non-scaling-stroke;stroke-width:1.2px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#c62828;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:none}
+.mslot{position:absolute;transform:translate(-50%,-50%);min-width:72px;min-height:26px;padding:.2rem .5rem;font-size:.74rem;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25);display:block;text-align:center;line-height:1.25}
+.mslot b{color:#c62828}
+.mcorr{display:block;font-size:.68rem;color:#2e6b2b;font-weight:600}
+@media (max-width:980px){.slot{min-width:130px}.mslot{min-width:72px}.bank{top:60px}}.opt.is-bad{background:#f8dcd8}
+.mrow{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.35rem 0;border-bottom:1px dashed #c5d3d6}.mrow:last-child{border-bottom:0}
+.mrow .lbl{flex:1;min-width:200px;font-weight:500}
+.mrow select{max-width:100%;min-width:180px}
+.cloze{line-height:2.6}.cloze select{margin:0 .15rem;max-width:100%}
+.passage{background:#fff;border-left:4px solid #8cc5cf;padding:.7rem 1rem;margin:.2rem 0 1rem;border-radius:0 .35rem .35rem 0;line-height:1.7;font-style:italic}
+.qnav-bottom{display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.is-ok{border-color:var(--ok)!important;background-color:#f1f8f0!important}
+.is-bad{border-color:var(--bad)!important;background-color:#fcf0ee!important}
+.is-man{border-color:var(--warn)!important;background-color:#fff8ec!important}
+.mk{font-weight:700;margin-left:.25rem}.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.corr{font-size:.82rem;color:#5a4a1f;background:var(--outcome);border-radius:.25rem;padding:.05rem .4rem;display:inline-block;margin-top:.15rem}
+.outcome{background:var(--outcome);color:var(--outcome-t);border-radius:.4rem;padding:.9rem 1.25rem;margin-top:.6rem}
+.state-ok{color:var(--ok);font-weight:600}.state-bad{color:var(--bad);font-weight:600}.state-part{color:#b36b00;font-weight:600}.state-man{color:#8a6d3b;font-weight:600}
+.block h5{margin:0 0 .75rem;font-size:1rem}
+.qn-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.qnbtn{position:relative;width:2.1rem;height:2.6rem;border:1px solid #8f959e;border-radius:.25rem;background:#fff;cursor:pointer;padding:0;display:flex;flex-direction:column;overflow:hidden;font-size:.85rem}
+.qnbtn .n{flex:1;display:flex;align-items:center;justify-content:center;font-weight:600}
+.qnbtn .st{height:.75rem;border-top:1px solid #dee2e6}
+.qnbtn.answered .st{background:#8f959e}.qnbtn.partial .st{background:repeating-linear-gradient(45deg,#8f959e 0 3px,#fff 3px 6px)}
+.qnbtn.cur{outline:2px solid var(--text);outline-offset:1px}
+.qnbtn.flag::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent var(--bad) transparent transparent}
+.qnbtn.r-ok .st{background:var(--ok)}.qnbtn.r-bad .st{background:var(--bad)}.qnbtn.r-part .st{background:var(--warn)}.qnbtn.r-man .st{background:repeating-linear-gradient(45deg,#c9a24a 0 3px,#fff 3px 6px)}
+.timer{border:1px solid var(--border);background:#fff;border-radius:.35rem;padding:.4rem .6rem;font-size:.85rem;margin-bottom:1rem}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:.5rem;max-width:520px;width:100%}
+.modal header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-weight:700;font-size:1.1rem}
+.modal .mb{padding:1rem 1.25rem}.modal footer{padding:.8rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem}
+.alert{border-radius:.4rem;padding:.75rem 1rem;margin:.75rem 0;font-size:.9rem}
+.alert-info{background:#e5f0f9;color:#083a66;border:1px solid #b7d3ec}.alert-warn{background:#fcefdc;color:#7d5a29;border:1px solid #f6d9ae}
+footer.pf{border-top:1px solid var(--border);background:var(--light);padding:1rem 2rem;font-size:.8rem;color:var(--muted)}
+@media (max-width:980px){
+ aside{position:fixed;right:0;top:60px;bottom:0;height:auto;transform:translateX(100%);transition:transform .2s;z-index:30;box-shadow:-4px 0 12px rgba(0,0,0,.1)}
+ aside.open{transform:none}.drawer-toggle{display:inline-block}main{padding:1rem}.navlinks{display:none}
+ .que{flex-direction:column}.que .info{width:100%;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}.que .info div{margin:0}
+ .mrow select{min-width:0;width:100%}
+}
+@media print{.navbar,aside,.qnav-bottom,.noprint{display:none!important}main{padding:0}.que{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+ <div class="brand"><div class="logo">✎</div>Aula Virtual</div>
+ <div class="navlinks"><span>Inicio</span><span>Panel</span><span class="act">Os meus cursos</span></div>
+ <div class="sp"></div>
+ <button class="drawer-toggle" id="drawerToggle">☰ Navegación</button>
+ <div class="user"><span id="userName">Convidado/a</span><div class="avatar" id="avatar">?</div></div>
+</nav>
+<div class="page"><main id="main"></main><aside id="aside"></aside></div>
+<footer class="pf">Xeografía e Historia 1.º ESO · O relevo e as augas de Europa · Mapas: Natural Earth (dominio público)</footer>
+<div class="modal-bg" id="modal"><div class="modal"><header id="mTitle"></header><div class="mb" id="mBody"></div><footer id="mFoot"></footer></div></div>
+
+<script>
+const KEY='exame-xeografia-mapas-europa';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{stage:'intro',name:'',curso:'',ans:{},flags:{},page:0,start:null,end:null};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toFixed(2).replace('.',',');
+const A=k=>S.ans[k]??'';
+
+/* ===== Tipos de elemento =====
+ mc:    {t:'mc',id,q,o:[...],a:índice}
+ multi: {t:'multi',id,q,o:[...],a:[índices]}
+ tf:    {t:'tf',id,q,a:true|false}
+ match: {t:'match',id,q,o:[...opcións],a:'texto'}   (unha fila dun emparellamento)
+ order: {t:'order',id,q,n,a:posición}                (posición 1..n)
+ cloze: {t:'cloze',parts:['texto',{id,o:[...],a:'..'},'texto']}
+ open:  {t:'open',id,q,model}                         (corrección manual)
+*/
+const PARTS={R:'O relevo de Europa',P:'Penínsulas',G:'Golfos',M:'Mares e océanos',H:'Augas continentais: ríos e lagos'};
+const Q=[];
+const q=(part,text,items,extra={})=>Q.push({part,text,items,max:10/8,...extra});
+const match=(prefix,opts,rows)=>rows.map(([l,a],i)=>({t:'match',id:prefix+i,q:l,o:opts,a}));
+const order=(prefix,rows)=>rows.map((r,i)=>({t:'order',id:prefix+i,q:r[0],n:rows.length,a:r[1]}));
+const cl=(id,o,a)=>({id,o,a});
+
+const PT={"chaira":[54.31,50.76],"urais":[80.38,22.76],"escandinavos":[43.87,25.74],"macizo":[30.79,70.45],"pireneos":[27.18,76.03],"alpes":[38.39,68.57],"carpatos":[55.07,65.41],"caucaso":[78.05,68.51],"p_escandinavia":[46.09,28.19],"p_iutlandia":[39.29,45],"p_iberica":[20.88,80.72],"p_italica":[43.98,79.58],"p_balcanica":[53.1,78.98],"g_finlandia":[53.63,34.95],"g_biscaia":[23.66,66.92],"g_xenova":[37.52,74.69],"m_artico":[53.77,7.27],"m_atlantico":[10.72,54.01],"m_caspio":[86.16,63.58],"m_negro":[67.02,72.51],"m_mediterraneo":[32.37,87.57],"m_baltico":[48.41,44.66],"m_norte":[34.09,44.29],"m_cantabrico":[20.74,70.11],"m_adriatico":[45.55,77.84],"m_exeo":[57.41,86.95],"r_tamese":[28.53,53.95],"r_sena":[29.92,60.24],"r_rin":[36.84,59.39],"r_vistula":[50.69,54.13],"r_danubio":[57.02,74.79],"l_leman":[35,68.53],"l_balaton":[47.68,68.21]};
+/* ---------- MAPAS DE EUROPA ---------- */
+const sl=(id,p,a,o)=>({id,p,a,o});
+q('R','Grandes unidades do relevo. Arrastra cada nome ao seu número no mapa (as cordilleiras están en marrón).',[
+ {t:'drag',id:'x1',map:'mapa-relevo.svg',reuse:false,
+  chips:['Gran Chaira europea','Montes Urais','Montes Escandinavos','Macizo Central francés','Pireneos','Alpes','Cárpatos','Cáucaso'],
+  slots:[sl('x1_0','escandinavos','Montes Escandinavos',[-10,-4]),sl('x1_1','urais','Montes Urais',[0,-7]),sl('x1_2','chaira','Gran Chaira europea',[0,-6]),
+   sl('x1_3','alpes','Alpes',[2,-9]),sl('x1_4','macizo','Macizo Central francés',[-12,-6]),sl('x1_5','pireneos','Pireneos',[-12,4]),
+   sl('x1_6','carpatos','Cárpatos',[8,-6]),sl('x1_7','caucaso','Cáucaso',[5,7])]}
+]);
+q('P','Penínsulas. Arrastra cada península ao seu número no mapa.',[
+ {t:'drag',id:'x2',map:'mapa-base.svg',reuse:false,
+  chips:['Península de Escandinavia','Península de Iutlandia','Península Ibérica','Península Itálica','Península Balcánica'],
+  slots:[sl('x2_0','p_iberica','Península Ibérica',[-8,6]),sl('x2_1','p_iutlandia','Península de Iutlandia',[-10,-4]),sl('x2_2','p_escandinavia','Península de Escandinavia',[2,-7]),
+   sl('x2_3','p_italica','Península Itálica',[-5,9]),sl('x2_4','p_balcanica','Península Balcánica',[7,7])]}
+]);
+q('M','Mares e océanos. Arrastra cada nome ao seu número no mapa.',[
+ {t:'drag',id:'x3',map:'mapa-base.svg',reuse:false,
+  chips:['Océano Glacial Ártico','Océano Atlántico','Mar Caspio','Mar Negro','Mar Mediterráneo','Mar Báltico','Mar do Norte','Mar Cantábrico','Mar Adriático','Mar Exeo'],
+  slots:[sl('x3_0','m_atlantico','Océano Atlántico',[0,4]),sl('x3_1','m_norte','Mar do Norte',[-4,-5]),sl('x3_2','m_artico','Océano Glacial Ártico',[0,3]),
+   sl('x3_3','m_cantabrico','Mar Cantábrico',[-9,0]),sl('x3_4','m_baltico','Mar Báltico',[6,-5]),sl('x3_5','m_mediterraneo','Mar Mediterráneo',[0,5]),
+   sl('x3_6','m_adriatico','Mar Adriático',[4,-6]),sl('x3_7','m_exeo','Mar Exeo',[4,5]),sl('x3_8','m_negro','Mar Negro',[0,5]),sl('x3_9','m_caspio','Mar Caspio',[0,6])]}
+]);
+q('G','Golfos. Arrastra cada golfo ao seu número no mapa.',[
+ {t:'drag',id:'x4',map:'mapa-base.svg',reuse:false,
+  chips:['Golfo de Finlandia','Golfo de Biscaia','Golfo de Xénova'],
+  slots:[sl('x4_0','g_biscaia','Golfo de Biscaia',[-11,-3]),sl('x4_1','g_xenova','Golfo de Xénova',[-6,8]),sl('x4_2','g_finlandia','Golfo de Finlandia',[8,-4])]}
+]);
+q('H','Ríos e lagos. Os ríos e lagos que tes que localizar están en azul escuro. Arrastra cada nome ao seu número.',[
+ {t:'drag',id:'x5',map:'mapa-rios.svg',reuse:false,
+  chips:['Támese','Sena','Rin','Vístula','Danubio','Lago Lemán','Lago Balatón'],
+  slots:[sl('x5_0','r_tamese','Támese',[-10,-2]),sl('x5_1','r_sena','Sena',[-10,3]),sl('x5_2','r_rin','Rin',[2,-9]),sl('x5_3','l_leman','Lago Lemán',[-9,3]),
+   sl('x5_4','r_vistula','Vístula',[4,-7]),sl('x5_5','l_balaton','Lago Balatón',[2,-8]),sl('x5_6','r_danubio','Danubio',[6,6])]}
+]);
+
+/* ---------- CLASIFICAR ---------- */
+q('H','Os ríos segundo a súa área climática. Arrastra a etiqueta correcta a cada río.',[
+ {t:'drag',id:'x6',chips:['Atlántica','Mediterránea','Continental'],reuse:true,slots:[
+  {id:'x6_0',q:'Támese',a:'Atlántica'},{id:'x6_1',q:'Danubio',a:'Continental'},{id:'x6_2',q:'Ebro',a:'Mediterránea'},{id:'x6_3',q:'Sena',a:'Atlántica'},
+  {id:'x6_4',q:'Volga',a:'Continental'},{id:'x6_5',q:'Rin',a:'Atlántica'},{id:'x6_6',q:'Ródano',a:'Mediterránea'},{id:'x6_7',q:'Vístula',a:'Atlántica'},
+  {id:'x6_8',q:'Dniéper',a:'Continental'},{id:'x6_9',q:'Po',a:'Mediterránea'},{id:'x6_10',q:'Loira',a:'Atlántica'},{id:'x6_11',q:'Don',a:'Continental'}]}
+]);
+q('H','Os lagos de Europa. Arrastra a etiqueta correcta a cada lago.',[
+ {t:'drag',id:'x7',chips:['Lagos do norte','Lagos de Centroeuropa'],reuse:true,slots:[
+  {id:'x7_0',q:'Lemán',a:'Lagos de Centroeuropa'},{id:'x7_1',q:'Ladoga',a:'Lagos do norte'},{id:'x7_2',q:'Balatón',a:'Lagos de Centroeuropa'},
+  {id:'x7_3',q:'Onega',a:'Lagos do norte'},{id:'x7_4',q:'Constanza',a:'Lagos de Centroeuropa'}]}
+]);
+q('R','Que é cada un? Arrastra a etiqueta correcta.',[
+ {t:'drag',id:'x8',chips:['Cordilleira / montes','Chaira','Península','Golfo','Mar','Océano'],reuse:true,slots:[
+  {id:'x8_0',q:'Cárpatos',a:'Cordilleira / montes'},{id:'x8_1',q:'Iutlandia',a:'Península'},{id:'x8_2',q:'Exeo',a:'Mar'},{id:'x8_3',q:'Biscaia',a:'Golfo'},
+  {id:'x8_4',q:'Glacial Ártico',a:'Océano'},{id:'x8_5',q:'Gran Chaira europea',a:'Chaira'},{id:'x8_6',q:'Cáucaso',a:'Cordilleira / montes'},{id:'x8_7',q:'Báltico',a:'Mar'},
+  {id:'x8_8',q:'Xénova',a:'Golfo'},{id:'x8_9',q:'Balcánica',a:'Península'}]}
+]);
+
+/* ===== avaliación ===== */
+const W=it=>it.t==='drag'?it.slots.length:it.t==='cloze'?it.parts.filter(p=>typeof p==='object').length:it.t==='multi'?2:1;
+function itemIds(it){if(it.t==='drag')return it.slots.map(s=>s.id);return it.t==='cloze'?it.parts.filter(p=>typeof p==='object').map(p=>p.id):[it.id];}
+function ids(q){return q.items.flatMap(itemIds);}
+function gradeItem(it){ // devolve {pts (0..W), man, marks}
+ const m={};
+ if(it.t==='drag'){let p=0;it.slots.forEach(s=>{const ok=(Array.isArray(s.a)?s.a:[s.a]).includes(A(s.id));m[s.id]=ok;if(ok)p++;});return {pts:p,marks:m};}
+ if(it.t==='cloze'){let p=0;it.parts.forEach(x=>{if(typeof x==='object'){const ok=A(x.id)===x.a;m[x.id]=ok;if(ok)p++;}});return {pts:p,marks:m};}
+ if(it.t==='mc'){const ok=A(it.id)!==''&&+A(it.id)===it.a;m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='tf'){const v=A(it.id);const ok=v!==''&&(v==='true')===it.a;m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='match'||it.t==='order'){const ok=String(A(it.id))===String(it.a);m[it.id]=ok;return {pts:ok?1:0,marks:m};}
+ if(it.t==='multi'){const sel=(A(it.id)||[]);const k=it.a.length,w=it.o.length-k;let s=0;
+  sel.forEach(i=>{s+=it.a.includes(i)?1/k:-1/Math.max(w,1);});s=Math.max(0,Math.min(1,s));m[it.id]=s===1;return {pts:s*2,marks:m,frac:s};}
+ if(it.t==='open'){return {pts:0,man:String(A(it.id)).trim()!=='',marks:{[it.id]:null}};}
+}
+function grade(q){let tot=0,got=0,man=false,marks={};q.items.forEach(it=>{const r=gradeItem(it);tot+=W(it);got+=r.pts;if(r.man)man=true;Object.assign(marks,r.marks);});
+ const score=Q.length&&q.items.every(i=>i.t==='open')?0:Math.round(q.max*got/tot*1000)/1000;return {score,man,marks};}
+function isAnswered(id){const v=S.ans[id];return Array.isArray(v)?v.length>0:v!==undefined&&String(v).trim()!=='';}
+function qState(q){const a=ids(q),n=a.filter(isAnswered).length;return n===0?'none':n===a.length?'done':'partial';}
+function totals(){let s=0,man=false;Q.forEach(q=>{const r=grade(q);s+=r.score;if(r.man)man=true;});return {s,man,max:Q.reduce((a,q)=>a+q.max,0)};}
+
+/* ===== render ===== */
+let REV=null;
+const dis=()=>REV?'disabled':'';
+const cls=id=>{if(!REV||!(id in REV))return'';const m=REV[id];return m===null?' is-man':m?' is-ok':' is-bad';};
+const mk=id=>{if(!REV||!(id in REV)||REV[id]===null)return'';return REV[id]?'<span class="mk ok">✓</span>':'<span class="mk bad">✗</span>';};
+const corr=t=>`<span class="corr">Resposta correcta: ${t}</span>`;
+function sel(id,opts,cur){return `<select class="form-control${cls(id)}" data-k="${id}" ${dis()}><option value="">Escoller…</option>${opts.map(o=>`<option value="${esc(o)}" ${String(cur)===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;}
+const L='abcdefghij';
+function renderItem(it){
+ let h='<div class="sub">';
+ if(it.t==='drag')return h+renderDrag(it)+'</div>';
+ if(it.t==='mc'){
+  h+=`<div class="lbl">${it.q}</div>`;
+  it.o.forEach((o,i)=>{const ch=A(it.id)!==''&&+A(it.id)===i;let c='opt';if(REV){if(i===it.a)c+=' is-ok';else if(ch)c+=' is-bad';}
+   h+=`<label class="${c}"><input type="radio" name="${it.id}" data-k="${it.id}" value="${i}" ${ch?'checked':''} ${dis()}><span class="l">${L[i]}.</span><span>${esc(o)}</span></label>`;});
+  if(REV&&!REV[it.id])h+=corr(esc(it.o[it.a]));
+ } else if(it.t==='multi'){
+  if(it.q)h+=`<div class="lbl">${it.q}</div>`;const cur=A(it.id)||[];
+  it.o.forEach((o,i)=>{const ch=cur.includes(i);let c='opt';if(REV){if(it.a.includes(i)&&ch)c+=' is-ok';else if(ch||it.a.includes(i))c+=' is-bad';}
+   h+=`<label class="${c}"><input type="checkbox" data-multi="${it.id}" value="${i}" ${ch?'checked':''} ${dis()}><span class="l">${L[i]}.</span><span>${esc(o)}</span>${REV&&it.a.includes(i)?' <b style="color:var(--ok)">✓</b>':''}</label>`;});
+ } else if(it.t==='tf'){
+  h+=`<div class="mrow"><span class="lbl">${esc(it.q)}</span>`;
+  ['true','false'].forEach(v=>{h+=`<label class="opt" style="display:inline-flex"><input type="radio" name="${it.id}" data-k="${it.id}" value="${v}" ${A(it.id)===v?'checked':''} ${dis()}>${v==='true'?'Verdadeiro':'Falso'}</label>`;});
+  h+=mk(it.id)+(REV&&!REV[it.id]?' '+corr(it.a?'Verdadeiro':'Falso'):'')+'</div>';
+ } else if(it.t==='match'||it.t==='order'){
+  const opts=it.t==='order'?Array.from({length:it.n},(_,i)=>String(i+1)):it.o;
+  h+=`<div class="mrow"><span class="lbl">${esc(it.q)}</span>${sel(it.id,opts,A(it.id))}${mk(it.id)}${REV&&!REV[it.id]?' '+corr(esc(it.a)):''}</div>`;
+ } else if(it.t==='cloze'){
+  h+='<div class="cloze">'+it.parts.map(p=>typeof p==='string'?esc(p):sel(p.id,p.o,A(p.id))+mk(p.id)+(REV&&!REV[p.id]?` <span class="corr">${esc(p.a)}</span>`:'')).join('')+'</div>';
+ } else if(it.t==='open'){
+  h+=`<div class="lbl">${esc(it.q)}</div><textarea class="form-control${cls(it.id)}" rows="6" data-k="${it.id}" ${dis()}>${esc(A(it.id))}</textarea>`;
+  if(REV)h+=`<div style="margin-top:.4rem"><span class="corr">Pendente de revisión polo profesorado. Resposta modelo: ${esc(it.model)}</span></div>`;
+ }
+ return h+'</div>';
+}
+function renderQuestion(q,i){
+ const st=qState(q);let stTxt=st==='none'?'Sen responder aínda':st==='done'?'Resposta gardada':'Resposta incompleta';let sc=`Puntuación máxima: ${fmt(q.max)}`;let r;
+ if(REV){r=grade(q);const full=Math.abs(r.score-q.max)<.001;stTxt=r.man?'<span class="state-man">Require cualificación</span>':full?'<span class="state-ok">Correcta</span>':r.score>0?'<span class="state-part">Parcialmente correcta</span>':'<span class="state-bad">Incorrecta</span>';sc=`Puntuación ${fmt(r.score)} sobre ${fmt(q.max)}`;}
+ return `<div class="que" id="q${i}"><div class="info"><h3 class="no">Pregunta <b>${i+1}</b></h3><div>${stTxt}</div><div>${sc}</div>
+ ${REV?'':`<button class="flagbtn" data-flag="${i}">${S.flags[i]?'⚑ Desmarcar':'⚐ Marcar pregunta'}</button>`}</div>
+ <div class="content"><div class="formulation"><div class="part">${PARTS[q.part]}</div><div class="qtext">${q.text}</div><div class="ablock">${q.items.map(renderItem).join('')}</div></div>
+ ${REV&&r.man?'<div class="outcome">Esta pregunta é de resposta aberta e debe revisala o profesorado. A puntuación mostrada é provisional.</div>':''}</div></div>`;
+}
+const main=document.getElementById('main'),aside=document.getElementById('aside');
+const header=sub=>`<div class="crumbs"><a href="#" onclick="return false">Os meus cursos</a> / Xeografía e Historia 1.º ESO / Europa / ${sub}</div>
+<h1 class="ph"><span class="ic">✔</span>Mapas mudos: o relevo e as augas de Europa</h1>
+<div class="secnav"><span class="act">Cuestionario</span><span>Configuración</span><span>Resultados</span><span>Banco de preguntas</span></div>`;
+function updUser(){document.getElementById('userName').textContent=S.name||'Convidado/a';document.getElementById('avatar').textContent=(S.name||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'?';}
+function dur(ms){const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+' h ':'')+m+' min '+(s%60)+' s';}
+
+function renderIntro(){REV=null;
+ main.innerHTML=header('Cuestionario')+`<div class="box"><p><b>Xeografía · Mapas mudos de Europa</b></p>
+ <p>Localiza nos mapas os elementos que entran no exame: <b>grandes unidades do relevo</b> (Gran Chaira europea, Urais, Escandinavos, Macizo Central francés, Pireneos, Alpes, Cárpatos e Cáucaso), <b>penínsulas</b>, <b>golfos</b>, <b>mares e océanos</b>, e os <b>ríos e lagos</b> (Támese, Sena, Rin, Vístula, Danubio, Lemán e Balatón).</p>
+ <p>Todas as actividades son de <b>arrastrar</b>: arrastra cada tarxeta ao seu número no mapa (no móbil tamén podes tocar a tarxeta e despois o recadro). Se o mapa non cabe na pantalla, deslízao cara aos lados. Consta de ${Q.length} preguntas (total 10 puntos).</p></div>
+ <div class="center" style="margin:1.25rem 0"><p>Intentos permitidos: 1</p><p>Método de cualificación: Cualificación máis alta</p></div>
+ <div class="box" style="max-width:620px;margin:0 auto">
+  <div class="form-row"><label for="fname">Nome e apelidos</label><input id="fname" class="form-control" style="flex:1" value="${esc(S.name)}"></div>
+  <div class="form-row"><label for="fcurso">Curso</label><input id="fcurso" class="form-control" style="width:110px" value="${esc(S.curso)}" placeholder="1.º A"></div>
+  <div class="center" style="margin-top:1rem"><button class="btn btn-primary" id="startBtn">${S.start?'Continuar o último intento':'Comezar o intento'}</button></div></div>`;
+ aside.innerHTML='<div class="block"><h5>Información</h5><div style="font-size:.85rem;color:var(--muted)">Comeza o intento para ver a navegación do cuestionario.</div></div>';
+ document.getElementById('startBtn').onclick=()=>{const n=document.getElementById('fname').value.trim();if(!n){modal('Falta o nome','Escribe o teu nome e apelidos antes de comezar.',[['Aceptar','btn-primary',closeModal]]);return;}
+  S.name=n;S.curso=document.getElementById('fcurso').value.trim();if(!S.start)S.start=Date.now();S.stage='attempt';save();updUser();renderAttempt();};
+}
+function renderNav(mode){
+ let h='<div class="block"><h5>Navegación do cuestionario</h5>';if(mode==='attempt')h+='<div class="timer">⏱ Tempo transcorrido: <b id="tmr">--</b></div>';
+ h+='<div class="qn-grid">'+Q.map((q,i)=>{let c='qnbtn';if(mode==='review'){const r=grade(q);c+=r.man?' r-man':Math.abs(r.score-q.max)<.001?' r-ok':r.score>0?' r-part':' r-bad';}
+  else{const st=qState(q);if(st==='done')c+=' answered';if(st==='partial')c+=' partial';if(S.flags[i])c+=' flag';if(mode==='attempt'&&i===S.page)c+=' cur';}
+  return `<button class="${c}" data-go="${i}"><span class="n">${i+1}</span><span class="st"></span></button>`;}).join('')+'</div>';
+ if(mode==='attempt')h+='<button class="btn btn-link" id="finishLink">Terminar intento…</button>';
+ if(mode==='review')h+='<button class="btn btn-link" id="newAttempt">Borrar e comezar de novo</button>';
+ aside.innerHTML=h+'</div>';
+ aside.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;aside.classList.remove('open');if(mode==='review')document.getElementById('q'+i)?.scrollIntoView({behavior:'smooth'});else{S.page=i;S.stage='attempt';save();renderAttempt();}});
+ const fl=document.getElementById('finishLink');if(fl)fl.onclick=()=>{aside.classList.remove('open');S.stage='summary';save();renderSummary();};
+ const na=document.getElementById('newAttempt');if(na)na.onclick=()=>modal('Comezar de novo','Borraranse todas as respostas deste intento neste dispositivo. Queres continuar?',[['Cancelar','btn-secondary',closeModal],['Borrar','btn-primary',()=>{localStorage.removeItem(KEY);location.reload();}]]);
+}
+function renderAttempt(){REV=null;const i=S.page;
+ main.innerHTML=header('Intento')+renderQuestion(Q[i],i)+`<div class="qnav-bottom">${i>0?'<button class="btn btn-secondary" id="prev">Páxina anterior</button>':'<span></span>'}<button class="btn btn-primary" id="next">${i<Q.length-1?'Seguinte páxina':'Terminar intento…'}</button></div>`;
+ renderNav('attempt');tick();
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{S.page--;save();renderAttempt();scrollTo(0,0);};
+ document.getElementById('next').onclick=()=>{if(i<Q.length-1){S.page++;save();renderAttempt();scrollTo(0,0);}else{S.stage='summary';save();renderSummary();}};
+}
+function renderSummary(){REV=null;
+ main.innerHTML=header('Resumo do intento')+`<h2 style="font-size:1.4rem">Resumo do intento</h2><table class="table striped"><thead><tr><th>Pregunta</th><th>Estado</th><th>Marca</th></tr></thead><tbody>
+ ${Q.map((q,i)=>{const st=qState(q);return `<tr><td><a href="#" data-go2="${i}">${i+1}</a> <span style="color:var(--muted)">(${PARTS[q.part]})</span></td><td>${st==='none'?'Sen responder aínda':st==='done'?'Resposta gardada':'Resposta incompleta'}</td><td>${S.flags[i]?'⚑':''}</td></tr>`}).join('')}</tbody></table>
+ <div class="center"><button class="btn btn-secondary" id="back">Volver ao intento</button></div>
+ <div class="center" style="margin-top:1.5rem"><p>Unha vez enviado, non poderás cambiar as túas respostas.</p><button class="btn btn-primary" id="submit">Enviar todo e terminar</button></div>`;
+ renderNav('summary');
+ main.querySelectorAll('[data-go2]').forEach(a=>a.onclick=e=>{e.preventDefault();S.page=+a.dataset.go2;S.stage='attempt';save();renderAttempt();});
+ document.getElementById('back').onclick=()=>{S.stage='attempt';save();renderAttempt();};
+ document.getElementById('submit').onclick=()=>{const pend=Q.filter(q=>qState(q)!=='done').length;
+  modal('Enviar todo e terminar',`Unha vez enviado, xa non poderás cambiar as respostas.${pend?`<div class="alert alert-warn">Hai ${pend} pregunta(s) sen responder ou incompletas.</div>`:''}`,
+  [['Cancelar','btn-secondary',closeModal],['Enviar todo e terminar','btn-primary',()=>{closeModal();S.end=Date.now();S.stage='review';save();renderReview();scrollTo(0,0);}]]);};
+}
+function renderReview(){REV=null;const t=totals();const marks={};Q.forEach(q=>Object.assign(marks,grade(q).marks));
+ let h=header('Revisión')+`<table class="table" style="max-width:820px"><tbody>
+ <tr><th style="width:200px">Alumno/a</th><td>${esc(S.name)}${S.curso?' · '+esc(S.curso):''}</td></tr>
+ <tr><th>Comezado</th><td>${new Date(S.start||Date.now()).toLocaleString('gl-ES')}</td></tr><tr><th>Estado</th><td>Rematado</td></tr>
+ <tr><th>Completado</th><td>${new Date(S.end||Date.now()).toLocaleString('gl-ES')}</td></tr>
+ <tr><th>Tempo empregado</th><td>${dur((S.end||Date.now())-(S.start||Date.now()))}</td></tr>
+ <tr><th>Cualificación</th><td style="font-size:1.05rem"><b>${fmt(t.s)}</b> sobre ${fmt(t.max)} (<b>${Math.round(t.s/t.max*100)}</b>%)${t.man?' <span class="state-man">· provisional</span>':''}</td></tr></tbody></table>
+ ${t.man?'<div class="alert alert-info" style="max-width:820px">A pregunta de desenvolvemento está pendente de revisión polo profesorado; a nota final pode subir ata 0,45 puntos.</div>':''}
+ <div class="noprint" style="margin:0 0 1.5rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-secondary" onclick="print()">Imprimir / gardar en PDF</button><button class="btn btn-secondary" id="dl">Descargar respostas (.json)</button></div>`;
+ REV=marks;h+=Q.map(renderQuestion).join('');REV=null;
+ main.innerHTML=h+'<div class="center noprint"><button class="btn btn-primary" onclick="scrollTo({top:0,behavior:\'smooth\'})">Rematar revisión</button></div>';
+ renderNav('review');
+ document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify({alumno:S.name,curso:S.curso,nota:t.s,provisional:t.man,respostas:S.ans},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`xeografia-${(S.name||'alumno').replace(/\s+/g,'_')}.json`;a.click();};
+}
+function refreshState(){if(S.stage!=='attempt')return;save();renderNav('attempt');tick();const st=qState(Q[S.page]);const el=document.querySelector('.que .info div');if(el)el.textContent=st==='none'?'Sen responder aínda':st==='done'?'Resposta gardada':'Resposta incompleta';}
+main.addEventListener('change',e=>{if(S.stage!=='attempt')return;const t=e.target;
+ if(t.dataset.multi){const id=t.dataset.multi;S.ans[id]=[...main.querySelectorAll(`[data-multi="${id}"]:checked`)].map(x=>+x.value);refreshState();return;}
+ if(t.dataset.k&&t.tagName!=='TEXTAREA'){S.ans[t.dataset.k]=t.value;refreshState();}});
+main.addEventListener('input',e=>{if(S.stage==='attempt'&&e.target.tagName==='TEXTAREA'){S.ans[e.target.dataset.k]=e.target.value;refreshState();}});
+main.addEventListener('click',e=>{const f=e.target.closest('[data-flag]');if(!f)return;const i=+f.dataset.flag;S.flags[i]=!S.flags[i];save();f.textContent=S.flags[i]?'⚑ Desmarcar':'⚐ Marcar pregunta';renderNav('attempt');tick();});
+function tick(){const el=document.getElementById('tmr');if(el&&S.start)el.textContent=dur(Date.now()-S.start);}setInterval(tick,1000);
+function modal(t,b,btns){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=b;const f=document.getElementById('mFoot');f.innerHTML='';btns.forEach(([l,c,fn])=>{const x=document.createElement('button');x.className='btn '+c;x.textContent=l;x.onclick=fn;f.appendChild(x);});document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('drawerToggle').onclick=()=>aside.classList.toggle('open');
+/* ===== arrastrar e soltar (con mapas) ===== */
+function renderDrag(it){
+ const used={};it.slots.forEach(s=>{const v=A(s.id);if(v)used[v]=(used[v]||0)+1;});
+ let h=it.q?`<div class="lbl">${it.q}</div>`:'';
+ if(!REV){
+  const seen={};
+  h+=`<div class="bank" data-bank="${it.id}">`+it.chips.map(c=>{seen[c]=(seen[c]||0)+1;const hide=!it.reuse&&(used[c]||0)>=seen[c];
+   return hide?'':`<span class="chip${DSEL&&DSEL.item===it.id&&DSEL.chip===c?' sel':''}" data-chip="${esc(c)}" data-item="${it.id}">${esc(c)}</span>`;}).join('')+
+   `</div><div class="hint">Arrastra cada tarxeta ao seu recadro (ou tócaa e despois toca o recadro). Toca un recadro cheo para baleiralo.</div>`;
+ }
+ if(it.map){
+  let lines='',pins='',slots='';
+  it.slots.forEach((s,i)=>{const[x,y]=PT[s.p];const o=s.o||[0,0];const sx=x+o[0],sy=y+o[1];const v=A(s.id);const ok=REV&&REV[s.id];
+   lines+=`<line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}"/>`;
+   pins+=`<span class="pin" style="left:${x}%;top:${y}%">${i+1}</span>`;
+   slots+=`<span class="slot mslot${v?' full':''}${cls(s.id)}" data-slot="${s.id}" data-item="${it.id}" style="left:${sx}%;top:${sy}%"><b>${i+1}</b>&nbsp;${v?esc(v):'?'}${REV&&!ok?`<span class="mcorr">✔ ${esc(s.a)}</span>`:''}</span>`;});
+  h+=`<div class="mapscroll"><div class="mapbox"><img src="${it.map}" alt="Mapa mudo de Europa" draggable="false"><svg class="mlines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${pins}${slots}</div></div>`;
+  if(REV)h+=`<div class="hint" style="margin-top:.4rem">${it.slots.map((s,i)=>`${i+1}. ${REV[s.id]?'<span class="mk ok">✓</span>':'<span class="mk bad">✗</span>'} ${esc(s.a)}`).join(' · ')}</div>`;
+  return h;
+ }
+ const slot=s=>{const v=A(s.id);const ok=REV&&REV[s.id];
+  return `<span class="slot${v?' full':''}${cls(s.id)}" data-slot="${s.id}" data-item="${it.id}">${v?esc(v):'Arrastra aquí'}</span>${mk(s.id)}${REV&&!ok?` <span class="corr">${esc(Array.isArray(s.a)?s.a[0]:s.a)}</span>`:''}`;};
+ h+=it.slots.map(s=>`<div class="drow"><span class="lbl">${s.q}</span><span class="dright">${slot(s)}</span></div>`).join('');
+ return h;
+}
+let DSEL=null;
+function placeChip(slotId,val){S.ans[slotId]=val;DSEL=null;save();const y=scrollY;const sc=document.querySelector('.mapscroll');const sl=sc?sc.scrollLeft:0;renderAttempt();scrollTo(0,y);const sc2=document.querySelector('.mapscroll');if(sc2)sc2.scrollLeft=sl;}
+main.addEventListener('pointerdown',e=>{
+ const c=e.target.closest('.chip');if(!c||S.stage!=='attempt')return;e.preventDefault();
+ const sx=e.clientX,sy=e.clientY;let moved=false;
+ const ghost=c.cloneNode(true);ghost.classList.add('ghost');ghost.style.display='none';document.body.appendChild(ghost);
+ const over=ev=>{document.querySelectorAll('.slot.over').forEach(x=>x.classList.remove('over'));const t=document.elementFromPoint(ev.clientX,ev.clientY);const sl=t&&t.closest('.slot');return sl&&sl.dataset.item===c.dataset.item?sl:null;};
+ const mv=ev=>{if(!moved&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>6){moved=true;ghost.style.display='';}
+  if(moved){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const sl=over(ev);if(sl)sl.classList.add('over');}};
+ const up=ev=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);ghost.remove();
+  const sl=moved?over(ev):null;
+  if(sl)placeChip(sl.dataset.slot,c.dataset.chip);
+  else if(!moved){const same=DSEL&&DSEL.item===c.dataset.item&&DSEL.chip===c.dataset.chip;DSEL=same?null:{item:c.dataset.item,chip:c.dataset.chip};
+   document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));if(!same)c.classList.add('sel');}};
+ document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+});
+main.addEventListener('click',e=>{
+ const sl=e.target.closest('.slot');if(!sl||S.stage!=='attempt')return;
+ if(DSEL&&DSEL.item===sl.dataset.item)placeChip(sl.dataset.slot,DSEL.chip);
+ else if(A(sl.dataset.slot)){delete S.ans[sl.dataset.slot];save();const y=scrollY;renderAttempt();scrollTo(0,y);}
+});
+
+updUser();({intro:renderIntro,attempt:renderAttempt,summary:renderSummary,review:renderReview})[S.stage]();
+</script>
+</body>
+</html>
