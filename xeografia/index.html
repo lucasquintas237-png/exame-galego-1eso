@@ -140,7 +140,7 @@ const A=k=>S.ans[k]??'';
 */
 const PARTS={R:'O relevo de Europa',P:'Penínsulas',G:'Golfos',M:'Mares e océanos',H:'Augas continentais: ríos e lagos'};
 const Q=[];
-const q=(part,text,items,extra={})=>Q.push({part,text,items,max:10/8,...extra});
+const q=(part,text,items,extra={})=>Q.push({part,text,items,max:10/6,...extra});
 const match=(prefix,opts,rows)=>rows.map(([l,a],i)=>({t:'match',id:prefix+i,q:l,o:opts,a}));
 const order=(prefix,rows)=>rows.map((r,i)=>({t:'order',id:prefix+i,q:r[0],n:rows.length,a:r[1]}));
 const cl=(id,o,a)=>({id,o,a});
@@ -181,17 +181,6 @@ q('H','Ríos e lagos. Os ríos e lagos que tes que localizar están en azul escu
 ]);
 
 /* ---------- CLASIFICAR ---------- */
-q('H','Os ríos segundo a súa área climática. Arrastra a etiqueta correcta a cada río.',[
- {t:'drag',id:'x6',chips:['Atlántica','Mediterránea','Continental'],reuse:true,slots:[
-  {id:'x6_0',q:'Támese',a:'Atlántica'},{id:'x6_1',q:'Danubio',a:'Continental'},{id:'x6_2',q:'Ebro',a:'Mediterránea'},{id:'x6_3',q:'Sena',a:'Atlántica'},
-  {id:'x6_4',q:'Volga',a:'Continental'},{id:'x6_5',q:'Rin',a:'Atlántica'},{id:'x6_6',q:'Ródano',a:'Mediterránea'},{id:'x6_7',q:'Vístula',a:'Atlántica'},
-  {id:'x6_8',q:'Dniéper',a:'Continental'},{id:'x6_9',q:'Po',a:'Mediterránea'},{id:'x6_10',q:'Loira',a:'Atlántica'},{id:'x6_11',q:'Don',a:'Continental'}]}
-]);
-q('H','Os lagos de Europa. Arrastra a etiqueta correcta a cada lago.',[
- {t:'drag',id:'x7',chips:['Lagos do norte','Lagos de Centroeuropa'],reuse:true,slots:[
-  {id:'x7_0',q:'Lemán',a:'Lagos de Centroeuropa'},{id:'x7_1',q:'Ladoga',a:'Lagos do norte'},{id:'x7_2',q:'Balatón',a:'Lagos de Centroeuropa'},
-  {id:'x7_3',q:'Onega',a:'Lagos do norte'},{id:'x7_4',q:'Constanza',a:'Lagos de Centroeuropa'}]}
-]);
 q('R','Que é cada un? Arrastra a etiqueta correcta.',[
  {t:'drag',id:'x8',chips:['Cordilleira / montes','Chaira','Península','Golfo','Mar','Océano'],reuse:true,slots:[
   {id:'x8_0',q:'Cárpatos',a:'Cordilleira / montes'},{id:'x8_1',q:'Iutlandia',a:'Península'},{id:'x8_2',q:'Exeo',a:'Mar'},{id:'x8_3',q:'Biscaia',a:'Golfo'},
