@@ -49,6 +49,18 @@ textarea.form-control{width:100%;resize:vertical}
 .opt{display:flex;align-items:flex-start;gap:.5rem;padding:.25rem .4rem;border-radius:.3rem;cursor:pointer}
 .opt input{margin-top:.3rem}.opt .l{color:#4c5c5f;min-width:1.2rem}
 .opt.is-ok{background:#e2f0e1}
+.study-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+.stitle{font-size:1.15rem;margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid #dee2e6}
+.mapbox .pin.sdot{width:11px;height:11px;border-width:2px}
+.slabel{cursor:default}
+.mapbox .mslot.slabel{color:#0c3f6e}
+.hide-names .slabel .sname{visibility:hidden}
+.hide-names td.slabel{cursor:pointer;background:repeating-linear-gradient(45deg,#f1f3f5 0 6px,#fff 6px 12px)}
+.hide-names .mapbox .slot.slabel{cursor:pointer;background:#fff;border-style:dashed;min-width:90px}
+.hide-names .slabel.shown .sname{visibility:visible}
+.hide-names .mapbox .slot.slabel.shown{background:#e5f0f9;border-style:solid}
+.hide-names td.slabel.shown{background:none}
+.stoc{padding-left:1.1rem;margin:0;font-size:.9rem}.stoc li{margin:.3rem 0}
 .bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem;background:#fff;border:1px solid #c5d3d6;border-radius:.4rem;margin:.3rem 0 .4rem;min-height:2.6rem;position:sticky;top:64px;z-index:15;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .chip{display:inline-block;padding:.35rem .7rem;border-radius:1rem;background:#0f6cbf;color:#fff;font-size:.88rem;cursor:grab;user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .chip.sel{background:#f0ad4e;color:#1d2125;outline:2px solid #1d2125}
@@ -262,7 +274,8 @@ function dur(ms){const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/36
 function renderIntro(){REV=null;
  main.innerHTML=header('Cuestionario')+`<div class="box"><p><b>Xeografía · Mapas mudos de Europa</b></p>
  <p>Localiza nos mapas os elementos que entran no exame: <b>grandes unidades do relevo</b> (Gran Chaira europea, Urais, Escandinavos, Macizo Central francés, Pireneos, Alpes, Cárpatos e Cáucaso), <b>penínsulas</b>, <b>golfos</b>, <b>mares e océanos</b>, e os <b>ríos e lagos</b> (Támese, Sena, Rin, Vístula, Danubio, Lemán e Balatón).</p>
- <p>Todas as actividades son de <b>arrastrar</b>: arrastra cada tarxeta ao seu número no mapa (no móbil tamén podes tocar a tarxeta e despois o recadro). Se o mapa non cabe na pantalla, deslízao cara aos lados. Consta de ${Q.length} preguntas (total 10 puntos).</p></div>
+ <p>Todas as actividades son de <b>arrastrar</b>: arrastra cada tarxeta ao seu número no mapa (no móbil tamén podes tocar a tarxeta e despois o recadro). Se o mapa non cabe na pantalla, deslízao cara aos lados. Consta de ${Q.length} preguntas (total 10 puntos).</p>
+ <p class="center" style="margin:.8rem 0 .2rem"><button class="btn btn-secondary" data-study="1">&#128214; Repasar: ver os mapas con todo no seu sitio</button></p></div>
  <div class="center" style="margin:1.25rem 0"><p>Intentos permitidos: 1</p><p>Método de cualificación: Cualificación máis alta</p></div>
  <div class="box" style="max-width:620px;margin:0 auto">
   <div class="form-row"><label for="fname">Nome e apelidos</label><input id="fname" class="form-control" style="flex:1" value="${esc(S.name)}"></div>
@@ -279,7 +292,7 @@ function renderNav(mode){
   return `<button class="${c}" data-go="${i}"><span class="n">${i+1}</span><span class="st"></span></button>`;}).join('')+'</div>';
  if(mode==='attempt')h+='<button class="btn btn-link" id="finishLink">Terminar intento…</button>';
  if(mode==='review')h+='<button class="btn btn-link" id="newAttempt">Borrar e comezar de novo</button>';
- aside.innerHTML=h+'</div>';
+ aside.innerHTML=h+'<div style="margin-top:.6rem"><a href="#" data-study="1">&#128214; Modo repaso</a></div></div>';
  aside.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;aside.classList.remove('open');if(mode==='review')document.getElementById('q'+i)?.scrollIntoView({behavior:'smooth'});else{S.page=i;S.stage='attempt';save();renderAttempt();}});
  const fl=document.getElementById('finishLink');if(fl)fl.onclick=()=>{aside.classList.remove('open');S.stage='summary';save();renderSummary();};
  const na=document.getElementById('newAttempt');if(na)na.onclick=()=>modal('Comezar de novo','Borraranse todas as respostas deste intento neste dispositivo. Queres continuar?',[['Cancelar','btn-secondary',closeModal],['Borrar','btn-primary',()=>{localStorage.removeItem(KEY);location.reload();}]]);
@@ -372,6 +385,38 @@ main.addEventListener('click',e=>{
  if(DSEL&&DSEL.item===sl.dataset.item)placeChip(sl.dataset.slot,DSEL.chip);
  else if(A(sl.dataset.slot)){delete S.ans[sl.dataset.slot];save();const y=scrollY;renderAttempt();scrollTo(0,y);}
 });
+
+/* ===== modo repaso ===== */
+function renderStudy(){
+ REV=null;DSEL=null;
+ let h=header('Repaso')+`<div class="alert alert-info"><b>Modo repaso.</b> Aquí tes todos os mapas con cada nome no seu sitio. Estúdaos e despois fai o cuestionario.<br>Truco: preme <b>«Agochar nomes»</b> e toca cada recadro para comprobar se o sabías.</div>
+ <div class="noprint study-bar"><button class="btn btn-primary" id="studyBack">${S.stage==='intro'?'Ir ao cuestionario':'Volver ao cuestionario'}</button> <button class="btn btn-secondary" id="studyHide">Agochar nomes</button></div>`;
+ let toc='';
+ Q.forEach((q,qi)=>q.items.forEach(it=>{
+  if(it.t!=='drag')return;
+  const sid='st'+qi;toc+=`<li><a href="#${sid}">${esc(PARTS[q.part]||'')}${it.map?'':' (táboa)'}</a></li>`;
+  h+=`<h3 class="stitle" id="${sid}">${esc(PARTS[q.part]||'')}${it.map?'':' · Que é cada un?'}</h3>`;
+  if(it.map){
+   let lines='',pins='',labels='';
+   it.slots.forEach(s=>{const[x,y]=PT[s.p];const o=s.o||[0,0];const sx=x+o[0],sy=y+o[1];
+    lines+=`<line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}"/>`;
+    pins+=`<span class="pin sdot" style="left:${x}%;top:${y}%"></span>`;
+    labels+=`<span class="slot mslot full slabel" style="left:${sx}%;top:${sy}%"><span class="sname">${esc(s.a)}</span></span>`;});
+   h+=`<div class="mapscroll"><div class="mapbox"><img src="${it.map}" alt="Mapa de Europa con todos os nomes" draggable="false"><svg class="mlines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${pins}${labels}</div></div>`;
+  } else {
+   h+=`<table class="table striped" style="max-width:620px"><tbody>${it.slots.map(s=>`<tr><td>${s.q}</td><td class="slabel"><span class="sname"><b>${esc(s.a)}</b></span></td></tr>`).join('')}</tbody></table>`;
+  }
+ }));
+ main.innerHTML=h;
+ aside.innerHTML=`<div class="block"><h5>Repaso</h5><ul class="stoc">${toc}</ul></div>`;
+ aside.querySelectorAll('.stoc a').forEach(a=>a.onclick=e=>{e.preventDefault();aside.classList.remove('open');document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});});
+ let hidden=false;
+ document.getElementById('studyHide').onclick=e=>{hidden=!hidden;main.classList.toggle('hide-names',hidden);main.querySelectorAll('.slabel.shown').forEach(x=>x.classList.remove('shown'));e.target.textContent=hidden?'Amosar todos os nomes':'Agochar nomes';};
+ main.querySelectorAll('.slabel').forEach(l=>l.onclick=()=>{if(main.classList.contains('hide-names'))l.classList.toggle('shown');});
+ document.getElementById('studyBack').onclick=()=>{main.classList.remove('hide-names');({intro:renderIntro,attempt:renderAttempt,summary:renderSummary,review:renderReview})[S.stage]();scrollTo(0,0);};
+ scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-study]');if(b){e.preventDefault();aside.classList.remove('open');renderStudy();}});
 
 updUser();({intro:renderIntro,attempt:renderAttempt,summary:renderSummary,review:renderReview})[S.stage]();
 </script>
